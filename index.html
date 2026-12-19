@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Swadhyay — Archive &amp; Catalog</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #090a0c;
+      --card: #050608;
+      --ink: #f4f1ea;
+      --muted: #9aa0a8;
+      --gold: #c8872d;
+      --line: rgba(255, 255, 255, 0.16);
+      --line-strong: rgba(255, 255, 255, 0.42);
+      --accent-green: #22c55e;
+      --accent-amber: #f59e0b;
+      --max-w: 820px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* Top utility strip matching screenshot */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ghost-link {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .ghost-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 22px 110px;
+    }
+
+    /* Hero header matching screenshot */
+    .hero {
+      text-align: center;
+      padding: 18px 0 34px;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .wordmark {
+      margin: 0 0 24px;
+      font-size: clamp(2.6rem, 7vw, 4.1rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1.05;
+    }
+
+    .install-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(0, 0, 0, 0.75);
+      color: var(--ink);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .install-pill:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    /* Search */
+    .search-block {
+      margin: 18px 0 34px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      padding: 10px 2px 14px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    /* Archive heading & counts */
+    .archive-head {
+      margin-bottom: 22px;
+    }
+
+    .archive-title {
+      margin: 4px 0 8px;
+      font-size: clamp(2.2rem, 5vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .counts-row {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Tabs: All | E-Books | Audiobooks | Video Courses */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.96rem;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .tab-btn span {
+      margin-left: 6px;
+      font-size: 0.78rem;
+      color: #6f7680;
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -13px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    /* Item rows matching screenshot */
+    .item-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+      align-items: start;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+    }
+
+    .cover-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #12151b;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .cover-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cover-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .item-title {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .item-author {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .meta-line {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8b929c;
+      margin-bottom: 14px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-action {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-action.primary {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-action.saved {
+      border-color: var(--accent-green);
+      color: #86efac;
+    }
+
+    .btn-action.sub {
+      border-color: var(--accent-amber);
+      color: #fde68a;
+    }
+
+    /* Bottom nav matching screenshot */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(5, 6, 8, 0.96);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #0b0d11;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #000000;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      background: #11151c;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      display: none;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .item-row {
+        grid-template-columns: 1fr;
+      }
+      .cover-box {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <span id="clockLabel">Swadhyay</span>
+      <span style="color: var(--muted); font-weight: 400;" id="viewModeLabel">Catalog</span>
+    </div>
+    <div class="top-actions">
+      <span id="userPill" style="color: var(--muted);">Guest</span>
+      <button class="ghost-link" id="authBtn" type="button">Log In</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Read At Your Own Pace</div>
+      <h1 class="wordmark serif">Swadhyay</h1>
+      <button class="install-pill" id="installAppBtn" type="button">
+        <span>&#8681;</span>
+        <span>Install App</span>
+      </button>
+    </section>
+
+    <div class="search-block">
+      <div class="eyebrow" style="margin-bottom: 4px;">Find A Volume</div>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Search title or author..."
+        aria-label="Search title or author"
+      />
+    </div>
+
+    <div class="archive-head">
+      <div class="eyebrow" id="sectionEyebrow">Online Catalog</div>
+      <h2 class="archive-title serif" id="sectionHeading">Library.</h2>
+      <div class="counts-row" id="countsSummary">0 EPUB &bull; 0 AUDIO &bull; 0 VIDEO SUBS</div>
+    </div>
+
+    <nav class="tabs" aria-label="Content categories">
+      <button class="tab-btn active" data-tab="all" type="button">All <span id="cntAll">0</span></button>
+      <button class="tab-btn" data-tab="ebook" type="button">E-Books (EPUB 3) <span id="cntEbook">0</span></button>
+      <button class="tab-btn" data-tab="audiobook" type="button">Audiobooks (MP3) <span id="cntAudio">0</span></button>
+      <button class="tab-btn" data-tab="video" type="button">Video Courses <span id="cntVideo">0</span></button>
+    </nav>
+
+    <section id="itemsList" class="item-list"></section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="nav-btn" id="navLibrary" type="button">
+      <span>My Library</span>
+      <span id="navLibCount" style="font-size: 0.68rem; color: var(--gold);">0 local</span>
+    </button>
+    <button class="nav-btn active" id="navCatalog" type="button">
+      <span>Online Catalog</span>
+      <span style="font-size: 0.68rem; color: var(--muted);">Store</span>
+    </button>
+  </nav>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="serif" id="authTitle" style="margin: 0 0 14px; font-size: 1.5rem; font-weight: 400;">Log In</h3>
+      <form id="authForm">
+        <div class="field" id="nameField" style="display: none;">
+          <label for="authName">Full Name</label>
+          <input id="authName" type="text" placeholder="Rahul Mewada" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required placeholder="rahul@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <div class="action-row" style="justify-content: flex-end; margin-top: 14px;">
+          <button class="btn-action" type="button" id="closeAuthBtn">Cancel</button>
+          <button class="btn-action primary" type="submit" id="authSubmitBtn">Log In</button>
+        </div>
+      </form>
+      <div class="action-row" style="margin-top: 12px;">
+        <button class="ghost-link" type="button" id="toggleAuthBtn">Create Account (Sign Up)</button>
+        <button class="ghost-link" type="button" id="logoutBtn" style="display: none;">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "solid-state-ch1",
+        type: "ebook",
+        tag: "EPUB 3",
+        title: "solid-state-chemistry-ch1-crystal-structures",
+        author: "Rahul Mewada",
+        meta: "EPUB 3 • 3.1 MB • Local Library",
+        price: "₹299",
+        packageUrl: "https://example.com/epub/solid-state-ch1.epub"
+      },
+      {
+        id: "applied-chem-audio",
+        type: "audiobook",
+        tag: "MP3 AUDIO",
+        title: "Applied Chemistry Revision Audio Pack",
+        author: "Rahul Mewada",
+        meta: "AUDIOBOOK • 48 MB • Local Library",
+        price: "₹199",
+        packageUrl: "https://example.com/audio/applied-chem.mp3"
+      },
+      {
+        id: "quantum-video-course",
+        type: "video",
+        tag: "VIDEO COURSE",
+        title: "Quantum & Solid State Lecture Series",
+        author: "Rahul Mewada",
+        meta: "SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
+        price: "₹499/mo",
+        streamUrl: "https://example.com/video/quantum-series"
+      }
+    ];
+
+    const STORE = {
+      users: "swadhyay_users_v1",
+      session: "swadhyay_session_v1",
+      localLib: "swadhyay_local_library_v1", // E-books & Audiobooks ONLY
+      videoSubs: "swadhyay_video_subs_v1"    // Video course subscriptions ONLY
+    };
+
+    let currentNav = "catalog"; // "catalog" | "library"
+    let currentTab = "all";
+    let searchQuery = "";
+    let signupMode = false;
+    let deferredInstall = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function readJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch (_) { return fallback; }
+    }
+
+    function writeJson(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function getUser() {
+      const email = localStorage.getItem(STORE.session);
+      if (!email) return null;
+      return readJson(STORE.users, {})[email] || null;
+    }
+
+    function postBridge(payload) {
+      if (window.AndroidReaderBridge?.onStoreEvent) {
+        window.AndroidReaderBridge.onStoreEvent(JSON.stringify(payload));
+      }
+      if (window.webkit?.messageHandlers?.epubBridge) {
+        window.webkit.messageHandlers.epubBridge.postMessage(payload);
+      }
+    }
+
+    // Auth modal
+    function openAuth(isSignup = false) {
+      signupMode = isSignup;
+      document.getElementById("authTitle").textContent = isSignup ? "Sign Up" : "Log In";
+      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Log In";
+      document.getElementById("nameField").style.display = isSignup ? "block" : "none";
+      document.getElementById("toggleAuthBtn").textContent = isSignup ? "Already have an account? Log In" : "Create Account (Sign Up)";
+      document.getElementById("logoutBtn").style.display = getUser() ? "inline-block" : "none";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    document.getElementById("authBtn").addEventListener("click", () => openAuth(false));
+    document.getElementById("closeAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.remove("open"));
+    document.getElementById("toggleAuthBtn").addEventListener("click", () => openAuth(!signupMode));
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value;
+      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+      const users = readJson(STORE.users, {});
+
+      if (signupMode) {
+        if (users[email]) {
+          showToast("Account already exists. Please Log In.");
+          return;
+        }
+        users[email] = { name, email, pass };
+        writeJson(STORE.users, users);
+        localStorage.setItem(STORE.session, email);
+        showToast("Account created & logged in.");
+      } else {
+        const u = users[email];
+        if (!u || u.pass !== pass) {
+          showToast("Invalid email or password.");
+          return;
+        }
+        localStorage.setItem(STORE.session, email);
+        showToast(`Welcome, ${u.name}`);
+      }
+
+      document.getElementById("authModal").classList.remove("open");
+      postBridge({ type: "AUTH_CHANGED", email });
+      render();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORE.session);
+      document.getElementById("authModal").classList.remove("open");
+      postBridge({ type: "AUTH_CHANGED", email: null });
+      showToast("Logged out.");
+      render();
+    });
+
+    // Purchase / Subscribe
+    function handleItemAction(itemId) {
+      const user = getUser();
+      if (!user) {
+        showToast("Please Log In first.");
+        openAuth(false);
+        return;
+      }
+
+      const item = ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+
+      if (item.type === "video") {
+        // Subscription only — NEVER stored in local library
+        const subs = readJson(STORE.videoSubs, {});
+        const set = new Set(subs[user.email] || []);
+        set.add(item.id);
+        subs[user.email] = Array.from(set);
+        writeJson(STORE.videoSubs, subs);
+
+        postBridge({
+          type: "VIDEO_SUBSCRIBED",
+          userEmail: user.email,
+          courseId: item.id,
+          storeInLocalLibrary: false
+        });
+        showToast("Video course subscribed (stream only, not saved locally).");
+      } else {
+        // Books & Audiobooks -> App Local Library
+        const lib = readJson(STORE.localLib, {});
+        const list = lib[user.email] || [];
+        if (!list.some((x) => x.id === item.id)) {
+          list.push({ id: item.id, type: item.type, title: item.title, author: item.author, packageUrl: item.packageUrl });
+          lib[user.email] = list;
+          writeJson(STORE.localLib, lib);
+        }
+
+        postBridge({
+          type: "SAVE_TO_LOCAL_LIBRARY",
+          userEmail: user.email,
+          item: { id: item.id, type: item.type, title: item.title, packageUrl: item.packageUrl }
+        });
+        showToast("Saved to app Local Library.");
+      }
+
+      render();
+    }
+
+    // Install App button (replaces + Upload EPUB / MP3)
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+    });
+
+    document.getElementById("installAppBtn").addEventListener("click", async () => {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        const choice = await deferredInstall.userChoice;
+        deferredInstall = null;
+        showToast(choice.outcome === "accepted" ? "Installing Swadhyay..." : "Install dismissed.");
+      } else {
+        postBridge({ type: "REQUEST_APP_INSTALL" });
+        showToast("Use browser menu -> Install App / Add to Home Screen.");
+      }
+    });
+
+    function render() {
+      const user = getUser();
+      const allLocal = readJson(STORE.localLib, {});
+      const allSubs = readJson(STORE.videoSubs, {});
+      const localList = user ? (allLocal[user.email] || []) : [];
+      const subIds = new Set(user ? (allSubs[user.email] || []) : []);
+      const localIds = new Set(localList.map((x) => x.id));
+
+      document.getElementById("userPill").textContent = user ? user.name : "Guest";
+      document.getElementById("authBtn").textContent = user ? "Account" : "Log In";
+      document.getElementById("navLibCount").textContent = `${localList.length} local`;
+
+      const epubCount = ITEMS.filter((i) => i.type === "ebook").length;
+      const audioCount = ITEMS.filter((i) => i.type === "audiobook").length;
+      const videoCount = ITEMS.filter((i) => i.type === "video").length;
+
+      document.getElementById("cntAll").textContent = ITEMS.length;
+      document.getElementById("cntEbook").textContent = epubCount;
+      document.getElementById("cntAudio").textContent = audioCount;
+      document.getElementById("cntVideo").textContent = videoCount;
+      document.getElementById("countsSummary").textContent =
+        `${epubCount} EPUB • ${audioCount} AUDIO • ${subIds.size} VIDEO SUBS`;
+
+      const inLib = currentNav === "library";
+      document.getElementById("viewModeLabel").textContent = inLib ? "My Library" : "Online Catalog";
+      document.getElementById("sectionEyebrow").textContent = inLib ? "Local Storage" : "The Archive";
+      document.getElementById("sectionHeading").textContent = inLib ? "Local." : "Catalog.";
+
+      const baseItems = inLib
+        ? ITEMS.filter((i) => i.type !== "video" && localIds.has(i.id))
+        : ITEMS;
+
+      const filtered = baseItems.filter((item) => {
+        const tabOk = currentTab === "all" || item.type === currentTab;
+        const q = searchQuery.trim().toLowerCase();
+        const searchOk = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
+        return tabOk && searchOk;
+      });
+
+      const listEl = document.getElementById("itemsList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div><h3 class="item-title serif">${inLib ? "Local library is empty" : "No matching items"}</h3><p class="item-author">${inLib ? "Purchase an E-Book or Audiobook from Online Catalog to store it locally." : "Try another search or tab."}</p></div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const isLocal = localIds.has(item.id);
+        const isSub = subIds.has(item.id);
+
+        let actionHtml = "";
+        if (item.type === "video") {
+          actionHtml = isSub
+            ? `<button class="btn-action sub" type="button" onclick="postBridge({type:'OPEN_VIDEO_STREAM',id:'${item.id}'}); showToast('Streaming ${item.id}...');">Watch Stream</button>`
+            : `<button class="btn-action sub" type="button" onclick="handleItemAction('${item.id}')">Subscribe • ${item.price}</button>`;
+        } else {
+          actionHtml = isLocal
+            ? `<button class="btn-action saved" type="button" onclick="postBridge({type:'OPEN_LOCAL_ITEM',id:'${item.id}'}); showToast('Opening from Local Library...');">Open Local</button>`
+            : `<button class="btn-action primary" type="button" onclick="handleItemAction('${item.id}')">Buy • ${item.price}</button>`;
+        }
+
+        return `
+          <article class="item-row">
+            <div class="cover-box">
+              <span class="cover-tag">${item.tag}</span>
+              <span class="cover-title">${item.author}</span>
+            </div>
+            <div>
+              <h3 class="item-title serif">${item.title}</h3>
+              <div class="item-author">${item.author}</div>
+              <div class="meta-line">${item.meta}</div>
+              <div class="action-row">${actionHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById("navLibrary").addEventListener("click", () => {
+      currentNav = "library";
+      document.getElementById("navLibrary").classList.add("active");
+      document.getElementById("navCatalog").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("navCatalog").addEventListener("click", () => {
+      currentNav = "catalog";
+      document.getElementById("navCatalog").classList.add("active");
+      document.getElementById("navLibrary").classList.remove("active");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

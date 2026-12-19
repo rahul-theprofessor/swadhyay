@@ -4,14 +4,14 @@
       "id": "solid-state-ch1",
       "type": "ebook",
       "title": "Solid State Chemistry Ch. 1",
-      "thumbnailUrl": "https://rahul-theprofessor.github.io/swadhyay/covers/ss1.jpg",
-      "downloadUrl": "https://rahul-theprofessor.github.io/swadhyay/files/ss1.epub"
+      "thumbnailUrl": "https://drive.google.com/file/d/1DDb5E8xoCWUFavppKeiFwFKYWEBHpeoC/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/file/d/1Ng0ubucRMx_vAMxe83CH6HExHmTu-lC1/view?usp=drivesdk"
     },
     {
       "id": "quantum-course",
       "type": "video",
       "title": "Quantum Lecture Series",
-      "thumbnailUrl": "https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg",
+      "thumbnailUrl": "https://drive.google.com/file/d/1ObPJpb39o5DKVubpHS2tZo78JWbI32NJ/view?usp=drivesdk",
       "playlistId": "PL_YOUR_PLAYLIST_ID"
     }
   ]

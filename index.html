@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Swadhyay — Archive &amp; Catalog</title>
+  <title>Swadhyay — Storefront</title>
   <meta name="theme-color" content="#000000" />
   <link rel="manifest" href="manifest.webmanifest" />
   <style>
     :root {
       --bg: #000000;
       --surface: #090a0c;
-      --card: #050608;
       --ink: #f4f1ea;
       --muted: #9aa0a8;
       --gold: #c8872d;
@@ -41,7 +40,6 @@
       font-family: Georgia, "Times New Roman", serif;
     }
 
-    /* Top utility strip matching screenshot */
     .top-bar {
       position: sticky;
       top: 0;
@@ -90,10 +88,9 @@
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 36px 22px 110px;
+      padding: 36px 22px 72px;
     }
 
-    /* Hero header matching screenshot */
     .hero {
       text-align: center;
       padding: 18px 0 34px;
@@ -136,7 +133,6 @@
       transform: translateY(-1px);
     }
 
-    /* Search */
     .search-block {
       margin: 18px 0 34px;
     }
@@ -162,7 +158,6 @@
       border-bottom-color: var(--gold);
     }
 
-    /* Archive heading & counts */
     .archive-head {
       margin-bottom: 22px;
     }
@@ -181,7 +176,6 @@
       color: var(--muted);
     }
 
-    /* Tabs: All | E-Books | Audiobooks | Video Courses */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -222,7 +216,6 @@
       background: var(--ink);
     }
 
-    /* Item rows matching screenshot */
     .item-list {
       display: grid;
       gap: 18px;
@@ -250,6 +243,14 @@
       justify-content: space-between;
       padding: 12px;
       overflow: hidden;
+    }
+
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
     }
 
     .cover-tag {
@@ -321,41 +322,6 @@
       color: #fde68a;
     }
 
-    /* Bottom nav matching screenshot */
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 35;
-      background: rgba(5, 6, 8, 0.96);
-      border-top: 1px solid var(--line);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -405,7 +371,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 78px;
+      bottom: 24px;
       transform: translateX(-50%);
       background: #11151c;
       border: 1px solid var(--gold);
@@ -436,8 +402,8 @@
 <body>
   <header class="top-bar">
     <div class="top-left">
-      <span id="clockLabel">Swadhyay</span>
-      <span style="color: var(--muted); font-weight: 400;" id="viewModeLabel">Catalog</span>
+      <span>Swadhyay</span>
+      <span style="color: var(--muted); font-weight: 400;">Store</span>
     </div>
     <div class="top-actions">
       <span id="userPill" style="color: var(--muted);">Guest</span>
@@ -467,8 +433,8 @@
     </div>
 
     <div class="archive-head">
-      <div class="eyebrow" id="sectionEyebrow">Online Catalog</div>
-      <h2 class="archive-title serif" id="sectionHeading">Library.</h2>
+      <div class="eyebrow">Editions</div>
+      <h2 class="archive-title serif">Store.</h2>
       <div class="counts-row" id="countsSummary">0 EPUB &bull; 0 AUDIO &bull; 0 VIDEO SUBS</div>
     </div>
 
@@ -482,18 +448,6 @@
     <section id="itemsList" class="item-list"></section>
   </main>
 
-  <nav class="bottom-nav" aria-label="Primary navigation">
-    <button class="nav-btn" id="navLibrary" type="button">
-      <span>My Library</span>
-      <span id="navLibCount" style="font-size: 0.68rem; color: var(--gold);">0 local</span>
-    </button>
-    <button class="nav-btn active" id="navCatalog" type="button">
-      <span>Online Catalog</span>
-      <span style="font-size: 0.68rem; color: var(--muted);">Store</span>
-    </button>
-  </nav>
-
-  <!-- Auth Modal -->
   <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h3 class="serif" id="authTitle" style="margin: 0 0 14px; font-size: 1.5rem; font-weight: 400;">Log In</h3>
@@ -525,6 +479,8 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    const CATALOG_URL = "catalog.json"; // Ya full URL: "https://rahul-theprofessor.github.io/swadhyay/catalog.json"
+
     const ITEMS = [
       {
         id: "solid-state-ch1",
@@ -534,6 +490,7 @@
         author: "Rahul Mewada",
         meta: "EPUB 3 • 3.1 MB • Local Library",
         price: "₹299",
+        thumbnailUrl: "",
         packageUrl: "https://example.com/epub/solid-state-ch1.epub"
       },
       {
@@ -544,6 +501,7 @@
         author: "Rahul Mewada",
         meta: "AUDIOBOOK • 48 MB • Local Library",
         price: "₹199",
+        thumbnailUrl: "",
         packageUrl: "https://example.com/audio/applied-chem.mp3"
       },
       {
@@ -554,9 +512,14 @@
         author: "Rahul Mewada",
         meta: "SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
         price: "₹499/mo",
+        thumbnailUrl: "",
+        playlistId: "",
+        videos: [],
         streamUrl: "https://example.com/video/quantum-series"
       }
     ];
+
+    let CATALOG_ITEMS = [...ITEMS];
 
     const STORE = {
       users: "swadhyay_users_v1",
@@ -565,7 +528,6 @@
       videoSubs: "swadhyay_video_subs_v1"    // Video course subscriptions ONLY
     };
 
-    let currentNav = "catalog"; // "catalog" | "library"
     let currentTab = "all";
     let searchQuery = "";
     let signupMode = false;
@@ -603,7 +565,70 @@
       }
     }
 
-    // Auth modal
+    function resolveUrl(baseUrl, target) {
+      if (!target) return "";
+      try {
+        return new URL(target, baseUrl).href;
+      } catch (_) {
+        return target;
+      }
+    }
+
+    function normalizeCatalogItem(raw, sourceUrl) {
+      const type = raw.type === "audiobook" || raw.type === "video" ? raw.type : "ebook";
+      const id = String(raw.id || raw.title || Math.random().toString(36).slice(2, 8));
+      const title = raw.title || "Untitled";
+      const author = raw.author || "Rahul Mewada";
+      const thumbnailUrl = resolveUrl(sourceUrl, raw.thumbnailUrl || raw.thumbnail || raw.coverUrl || "");
+      const packageUrl = resolveUrl(sourceUrl, raw.downloadUrl || raw.packageUrl || raw.fileUrl || "");
+      const playlistId = raw.playlistId || "";
+      const videos = Array.isArray(raw.videos) ? raw.videos : [];
+      const streamUrl = raw.streamUrl || (playlistId ? `https://www.youtube.com/playlist?list=${playlistId}` : "");
+
+      const tag =
+        raw.tag ||
+        (type === "ebook" ? "EPUB 3" : type === "audiobook" ? "MP3 AUDIO" : "VIDEO COURSE");
+
+      const meta =
+        raw.meta ||
+        (type === "video"
+          ? `SUBSCRIPTION • ${playlistId ? "YOUTUBE PLAYLIST" : "STREAM ONLY"} • NOT IN LOCAL LIBRARY`
+          : `${tag} • ${raw.size || "LOCAL"} • Local Library`);
+
+      return {
+        id,
+        type,
+        tag,
+        title,
+        author,
+        meta,
+        price: raw.price || (type === "video" ? "₹499/mo" : "₹199"),
+        thumbnailUrl,
+        packageUrl,
+        streamUrl,
+        playlistId,
+        videos
+      };
+    }
+
+    async function loadCatalogFromJson() {
+      const sourceUrl = resolveUrl(window.location.href, CATALOG_URL);
+      try {
+        const res = await fetch(sourceUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.items || data.courses || []);
+        if (!list.length) throw new Error("Empty catalog list");
+
+        CATALOG_ITEMS = list.map((entry) => normalizeCatalogItem(entry, sourceUrl));
+        render();
+      } catch (err) {
+        console.warn("catalog.json fallback active:", err);
+        CATALOG_ITEMS = ITEMS.map((entry) => normalizeCatalogItem(entry, window.location.href));
+        render();
+      }
+    }
+
     function openAuth(isSignup = false) {
       signupMode = isSignup;
       document.getElementById("authTitle").textContent = isSignup ? "Sign Up" : "Log In";
@@ -657,7 +682,6 @@
       render();
     });
 
-    // Purchase / Subscribe
     function handleItemAction(itemId) {
       const user = getUser();
       if (!user) {
@@ -666,30 +690,49 @@
         return;
       }
 
-      const item = ITEMS.find((x) => x.id === itemId);
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
       if (!item) return;
 
       if (item.type === "video") {
-        // Subscription only — NEVER stored in local library
         const subs = readJson(STORE.videoSubs, {});
-        const set = new Set(subs[user.email] || []);
-        set.add(item.id);
-        subs[user.email] = Array.from(set);
+        const map = subs[user.email] || {};
+        map[item.id] = {
+          courseId: item.id,
+          title: item.title,
+          author: item.author,
+          thumbnailUrl: item.thumbnailUrl,
+          playlistId: item.playlistId,
+          streamUrl: item.streamUrl,
+          videos: item.videos
+        };
+        subs[user.email] = map;
         writeJson(STORE.videoSubs, subs);
 
         postBridge({
           type: "VIDEO_SUBSCRIBED",
           userEmail: user.email,
           courseId: item.id,
+          title: item.title,
+          author: item.author,
+          thumbnailUrl: item.thumbnailUrl,
+          playlistId: item.playlistId,
+          streamUrl: item.streamUrl,
+          videos: item.videos,
           storeInLocalLibrary: false
         });
         showToast("Video course subscribed (stream only, not saved locally).");
       } else {
-        // Books & Audiobooks -> App Local Library
         const lib = readJson(STORE.localLib, {});
         const list = lib[user.email] || [];
         if (!list.some((x) => x.id === item.id)) {
-          list.push({ id: item.id, type: item.type, title: item.title, author: item.author, packageUrl: item.packageUrl });
+          list.push({
+            id: item.id,
+            type: item.type,
+            title: item.title,
+            author: item.author,
+            thumbnailUrl: item.thumbnailUrl,
+            packageUrl: item.packageUrl
+          });
           lib[user.email] = list;
           writeJson(STORE.localLib, lib);
         }
@@ -697,7 +740,14 @@
         postBridge({
           type: "SAVE_TO_LOCAL_LIBRARY",
           userEmail: user.email,
-          item: { id: item.id, type: item.type, title: item.title, packageUrl: item.packageUrl }
+          item: {
+            id: item.id,
+            type: item.type,
+            title: item.title,
+            author: item.author,
+            thumbnailUrl: item.thumbnailUrl,
+            packageUrl: item.packageUrl
+          }
         });
         showToast("Saved to app Local Library.");
       }
@@ -705,7 +755,35 @@
       render();
     }
 
-    // Install App button (replaces + Upload EPUB / MP3)
+    function openVideoStream(itemId) {
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+      postBridge({
+        type: "OPEN_VIDEO_STREAM",
+        id: item.id,
+        title: item.title,
+        thumbnailUrl: item.thumbnailUrl,
+        playlistId: item.playlistId,
+        streamUrl: item.streamUrl,
+        videos: item.videos
+      });
+      showToast(`Streaming ${item.title}...`);
+    }
+
+    function openLocalItem(itemId) {
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+      postBridge({
+        type: "OPEN_LOCAL_ITEM",
+        id: item.id,
+        typeName: item.type,
+        title: item.title,
+        thumbnailUrl: item.thumbnailUrl,
+        packageUrl: item.packageUrl
+      });
+      showToast("Opening from Local Library...");
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstall = e;
@@ -728,34 +806,25 @@
       const allLocal = readJson(STORE.localLib, {});
       const allSubs = readJson(STORE.videoSubs, {});
       const localList = user ? (allLocal[user.email] || []) : [];
-      const subIds = new Set(user ? (allSubs[user.email] || []) : []);
+      const userSubs = user ? (allSubs[user.email] || {}) : {};
+      const subIds = new Set(Array.isArray(userSubs) ? userSubs : Object.keys(userSubs));
       const localIds = new Set(localList.map((x) => x.id));
 
       document.getElementById("userPill").textContent = user ? user.name : "Guest";
       document.getElementById("authBtn").textContent = user ? "Account" : "Log In";
-      document.getElementById("navLibCount").textContent = `${localList.length} local`;
 
-      const epubCount = ITEMS.filter((i) => i.type === "ebook").length;
-      const audioCount = ITEMS.filter((i) => i.type === "audiobook").length;
-      const videoCount = ITEMS.filter((i) => i.type === "video").length;
+      const epubCount = CATALOG_ITEMS.filter((i) => i.type === "ebook").length;
+      const audioCount = CATALOG_ITEMS.filter((i) => i.type === "audiobook").length;
+      const videoCount = CATALOG_ITEMS.filter((i) => i.type === "video").length;
 
-      document.getElementById("cntAll").textContent = ITEMS.length;
+      document.getElementById("cntAll").textContent = CATALOG_ITEMS.length;
       document.getElementById("cntEbook").textContent = epubCount;
       document.getElementById("cntAudio").textContent = audioCount;
       document.getElementById("cntVideo").textContent = videoCount;
       document.getElementById("countsSummary").textContent =
         `${epubCount} EPUB • ${audioCount} AUDIO • ${subIds.size} VIDEO SUBS`;
 
-      const inLib = currentNav === "library";
-      document.getElementById("viewModeLabel").textContent = inLib ? "My Library" : "Online Catalog";
-      document.getElementById("sectionEyebrow").textContent = inLib ? "Local Storage" : "The Archive";
-      document.getElementById("sectionHeading").textContent = inLib ? "Local." : "Catalog.";
-
-      const baseItems = inLib
-        ? ITEMS.filter((i) => i.type !== "video" && localIds.has(i.id))
-        : ITEMS;
-
-      const filtered = baseItems.filter((item) => {
+      const filtered = CATALOG_ITEMS.filter((item) => {
         const tabOk = currentTab === "all" || item.type === currentTab;
         const q = searchQuery.trim().toLowerCase();
         const searchOk = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
@@ -764,7 +833,7 @@
 
       const listEl = document.getElementById("itemsList");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div><h3 class="item-title serif">${inLib ? "Local library is empty" : "No matching items"}</h3><p class="item-author">${inLib ? "Purchase an E-Book or Audiobook from Online Catalog to store it locally." : "Try another search or tab."}</p></div></div>`;
+        listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div><h3 class="item-title serif">No matching items</h3><p class="item-author">Try another search or tab.</p></div></div>`;
         return;
       }
 
@@ -772,23 +841,24 @@
         const isLocal = localIds.has(item.id);
         const isSub = subIds.has(item.id);
 
+        const coverContent = item.thumbnailUrl
+          ? `<img src="${item.thumbnailUrl}" alt="${item.title}" loading="lazy" />`
+          : `<span class="cover-tag">${item.tag}</span><span class="cover-title">${item.author}</span>`;
+
         let actionHtml = "";
         if (item.type === "video") {
           actionHtml = isSub
-            ? `<button class="btn-action sub" type="button" onclick="postBridge({type:'OPEN_VIDEO_STREAM',id:'${item.id}'}); showToast('Streaming ${item.id}...');">Watch Stream</button>`
+            ? `<button class="btn-action sub" type="button" onclick="openVideoStream('${item.id}')">Watch Stream</button>`
             : `<button class="btn-action sub" type="button" onclick="handleItemAction('${item.id}')">Subscribe • ${item.price}</button>`;
         } else {
           actionHtml = isLocal
-            ? `<button class="btn-action saved" type="button" onclick="postBridge({type:'OPEN_LOCAL_ITEM',id:'${item.id}'}); showToast('Opening from Local Library...');">Open Local</button>`
+            ? `<button class="btn-action saved" type="button" onclick="openLocalItem('${item.id}')">Open Local</button>`
             : `<button class="btn-action primary" type="button" onclick="handleItemAction('${item.id}')">Buy • ${item.price}</button>`;
         }
 
         return `
           <article class="item-row">
-            <div class="cover-box">
-              <span class="cover-tag">${item.tag}</span>
-              <span class="cover-title">${item.author}</span>
-            </div>
+            <div class="cover-box">${coverContent}</div>
             <div>
               <h3 class="item-title serif">${item.title}</h3>
               <div class="item-author">${item.author}</div>
@@ -814,21 +884,8 @@
       render();
     });
 
-    document.getElementById("navLibrary").addEventListener("click", () => {
-      currentNav = "library";
-      document.getElementById("navLibrary").classList.add("active");
-      document.getElementById("navCatalog").classList.remove("active");
-      render();
-    });
-
-    document.getElementById("navCatalog").addEventListener("click", () => {
-      currentNav = "catalog";
-      document.getElementById("navCatalog").classList.add("active");
-      document.getElementById("navLibrary").classList.remove("active");
-      render();
-    });
-
     render();
+    loadCatalogFromJson();
   </script>
 </body>
 </html>

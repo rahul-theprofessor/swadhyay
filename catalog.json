@@ -1,17 +1,30 @@
-{
+   {
   "items": [
     {
       "id": "solid-state-ch1",
       "type": "ebook",
-      "title": "sample book",
+      "title": "solid-state-chemistry-ch1-crystal-structures",
+      "author": "Rahul Mewada",
+      "price": "₹299",
       "thumbnailUrl": "https://drive.google.com/file/d/1DDb5E8xoCWUFavppKeiFwFKYWEBHpeoC/view?usp=drivesdk",
       "downloadUrl": "https://drive.google.com/file/d/1Ng0ubucRMx_vAMxe83CH6HExHmTu-lC1/view?usp=drivesdk"
     },
     {
-      "id": "diploma 1st year",
+      "id": "applied-chem-audio",
+      "type": "audiobook",
+      "title": "Applied Chemistry Revision Audio Pack",
+      "author": "Rahul Mewada",
+      "price": "₹199",
+      "thumbnailUrl": "covers/audio.jpg",
+      "downloadUrl": "files/applied-chem.mp3"
+    },
+    {
+      "id": "quantum-video-course",
       "type": "video",
-      "title": "Quantum Lecture Series",
-      "thumbnailUrl": "https://drive.google.com/file/d/1ObPJpb39o5DKVubpHS2tZo78JWbI32NJ/view?usp=drivesdk",
+      "title": "Quantum & Solid State Lecture Series",
+      "author": "Rahul Mewada",
+      "price": "₹499/mo",
+      "thumbnailUrl": "https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg",
       "playlistId": "PL_YOUR_PLAYLIST_ID"
     }
   ]

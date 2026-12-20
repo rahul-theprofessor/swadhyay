@@ -26,15 +26,15 @@
       "id": "quantum-video-course",
       "type": "video",
       "tag": "VIDEO COURSE",
-      "title": "Quantum & Solid State Lecture Series",
+      "title": "Fuels & Lubricants Series",
       "author": "Rahul Mewada",
       "price": "₹499/mo",
-      "thumbnailUrl": "https://youtube.com/playlist?list=PL5dMzlluHIU7sQ3cmg88tGs-HNrYwfP9K&si=fDBn_7fZFDTM0DA7",
-      "playlistId": "coordination_chemistry",
+      "thumbnailUrl": "https://youtu.be/0REYKE0s8no?si=CgvGIQsrgtnDdDuY",
+      "playlistId": "fuel-lubricants",
       "videos": [
         {
           "videoId": "VIDEO_ID_1",
-          "title": "Lecture 1: Wavefunctions & Operators",
+          "title": "https://youtu.be/0REYKE0s8no?si=CgvGIQsrgtnDdDuY",
           "duration": "18:40"
         },
         {

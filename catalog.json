@@ -1,31 +1,46 @@
-   {
+{
   "items": [
     {
       "id": "solid-state-ch1",
       "type": "ebook",
-      "title": "solid-state-chemistry-ch1-crystal-structures",
+      "tag": "EPUB 3",
+      "title": "Solid State Chemistry — Chapter 1: Crystal Structures",
       "author": "Rahul Mewada",
+      "size": "3.1 MB",
       "price": "₹299",
-      "thumbnailUrl": "https://drive.google.com/file/d/1DDb5E8xoCWUFavppKeiFwFKYWEBHpeoC/view?usp=drivesdk",
-      "downloadUrl": "https://drive.google.com/file/d/1Ng0ubucRMx_vAMxe83CH6HExHmTu-lC1/view?usp=drivesdk"
+      "thumbnailUrl": "covers/solid-state-ch1.jpg",
+      "downloadUrl": "files/solid-state-ch1.epub"
     },
     {
       "id": "applied-chem-audio",
       "type": "audiobook",
+      "tag": "MP3 AUDIO",
       "title": "Applied Chemistry Revision Audio Pack",
       "author": "Rahul Mewada",
+      "size": "48 MB",
       "price": "₹199",
-      "thumbnailUrl": "covers/audio.jpg",
+      "thumbnailUrl": "covers/applied-chem-audio.jpg",
       "downloadUrl": "files/applied-chem.mp3"
     },
     {
       "id": "quantum-video-course",
       "type": "video",
+      "tag": "VIDEO COURSE",
       "title": "Quantum & Solid State Lecture Series",
       "author": "Rahul Mewada",
       "price": "₹499/mo",
-      "thumbnailUrl": "https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg",
-      "playlistId": "PL_YOUR_PLAYLIST_ID"
+      "thumbnailUrl": "https://i.ytimg.com/vi/VIDEO_ID_1/hqdefault.jpg",
+      "playlistId": "PL_YOUR_PLAYLIST_ID",
+      "videos": [
+        {
+          "videoId": "VIDEO_ID_1",
+          "title": "Lecture 1: Wavefunctions & Operators",
+          "duration": "18:40"
+        },
+        {
+          "videoId": "VIDEO_ID_2",
+          "title": "Lecture 2: Particle in a Box",
+          "duration": "22:10"
+        }
+      ]
     }
-  ]
-}

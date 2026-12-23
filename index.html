@@ -822,70 +822,460 @@
       document.getElementById("cntAudio").textContent = audioCount;
       document.getElementById("cntVideo").textContent = videoCount;
       document.getElementById("countsSummary").textContent =
-        `${epubCount} EPUB • ${audioCount} AUDIO • ${subIds.size} VIDEO SUBS`;
+<script>
+  const CATALOG_URL = "catalog.json";
+  const DEEP_LINK_SCHEME = "swadhyay://";
 
-      const filtered = CATALOG_ITEMS.filter((item) => {
-        const tabOk = currentTab === "all" || item.type === currentTab;
-        const q = searchQuery.trim().toLowerCase();
-        const searchOk = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
-        return tabOk && searchOk;
-      });
+  const ITEMS = [
+    {
+      id: "solid-state-ch1",
+      type: "ebook",
+      tag: "EPUB 3",
+      title: "solid-state-chemistry-ch1-crystal-structures",
+      author: "Rahul Mewada",
+      meta: "EPUB 3 • 3.1 MB • Local Library",
+      price: "₹299",
+      thumbnailUrl: "",
+      packageUrl: "https://example.com/epub/solid-state-ch1.epub"
+    },
+    {
+      id: "applied-chem-audio",
+      type: "audiobook",
+      tag: "MP3 AUDIO",
+      title: "Applied Chemistry Revision Audio Pack",
+      author: "Rahul Mewada",
+      meta: "AUDIOBOOK • 48 MB • Local Library",
+      price: "₹199",
+      thumbnailUrl: "",
+      packageUrl: "https://example.com/audio/applied-chem.mp3"
+    },
+    {
+      id: "quantum-video-course",
+      type: "video",
+      tag: "VIDEO COURSE",
+      title: "Quantum & Solid State Lecture Series",
+      author: "Rahul Mewada",
+      meta: "SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
+      price: "₹499/mo",
+      thumbnailUrl: "",
+      playlistId: "",
+      videos: [],
+      streamUrl: "https://example.com/video/quantum-series"
+    }
+  ];
 
-      const listEl = document.getElementById("itemsList");
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div><h3 class="item-title serif">No matching items</h3><p class="item-author">Try another search or tab.</p></div></div>`;
-        return;
-      }
+  let CATALOG_ITEMS = [...ITEMS];
+  let catalogSource = "fallback";
 
-      listEl.innerHTML = filtered.map((item) => {
-        const isLocal = localIds.has(item.id);
-        const isSub = subIds.has(item.id);
+  const STORE = {
+    users: "swadhyay_users_v1",
+    session: "swadhyay_session_v1",
+    localLib: "swadhyay_local_library_v1",
+    videoSubs: "swadhyay_video_subs_v1",
+    nativeAck: "swadhyay_native_ack_v1"
+  };
 
-        const coverContent = item.thumbnailUrl
-          ? `<img src="${item.thumbnailUrl}" alt="${item.title}" loading="lazy" />`
-          : `<span class="cover-tag">${item.tag}</span><span class="cover-title">${item.author}</span>`;
+  let currentTab = "all";
+  let searchQuery = "";
+  let signupMode = false;
+  let deferredInstall = null;
 
-        let actionHtml = "";
-        if (item.type === "video") {
-          actionHtml = isSub
-            ? `<button class="btn-action sub" type="button" onclick="openVideoStream('${item.id}')">Watch Stream</button>`
-            : `<button class="btn-action sub" type="button" onclick="handleItemAction('${item.id}')">Subscribe • ${item.price}</button>`;
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  function readJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+    catch (_) { return fallback; }
+  }
+
+  function writeJson(key, val) {
+    localStorage.setItem(key, JSON.stringify(val));
+  }
+
+  function getUser() {
+    const email = localStorage.getItem(STORE.session);
+    if (!email) return null;
+    return readJson(STORE.users, {})[email] || null;
+  }
+
+  function hasNativeBridge() {
+    return Boolean(
+      window.AndroidReaderBridge?.onStoreEvent ||
+      window.webkit?.messageHandlers?.epubBridge
+    );
+  }
+
+  function postBridge(payload) {
+    let sent = false;
+    if (window.AndroidReaderBridge?.onStoreEvent) {
+      window.AndroidReaderBridge.onStoreEvent(JSON.stringify(payload));
+      sent = true;
+    }
+    if (window.webkit?.messageHandlers?.epubBridge) {
+      window.webkit.messageHandlers.epubBridge.postMessage(payload);
+      sent = true;
+    }
+    return sent;
+  }
+
+  // App -> Web receiver callback (Android/iOS can call window.SwadhyayStore.onStoreAck(payload))
+  window.SwadhyayStore = {
+    onStoreAck(rawPayload) {
+      const ack = typeof rawPayload === "string" ? JSON.parse(rawPayload) : (rawPayload || {});
+      const user = getUser();
+      const email = ack.userEmail || user?.email || "guest";
+      const allAcks = readJson(STORE.nativeAck, {});
+      allAcks[email] = allAcks[email] || {};
+
+      if (ack.type === "SAVE_TO_LOCAL_LIBRARY_ACK" && ack.itemId) {
+        allAcks[email][ack.itemId] = {
+          status: ack.status || "error",
+          localPath: ack.localPath || "",
+          reason: ack.reason || "",
+          updatedAt: Date.now()
+        };
+
+        if (ack.status === "ready" || ack.status === "saved") {
+          const lib = readJson(STORE.localLib, {});
+          const list = lib[email] || [];
+          const existing = list.find((x) => x.id === ack.itemId);
+          if (existing) {
+            existing.localPath = ack.localPath || existing.localPath || "";
+            existing.verifiedLocal = Boolean(ack.localPath);
+          }
+          lib[email] = list;
+          writeJson(STORE.localLib, lib);
+          showToast("Saved to app Local Library.");
         } else {
-          actionHtml = isLocal
-            ? `<button class="btn-action saved" type="button" onclick="openLocalItem('${item.id}')">Open Local</button>`
-            : `<button class="btn-action primary" type="button" onclick="handleItemAction('${item.id}')">Buy • ${item.price}</button>`;
+          showToast(`Library save failed: ${ack.reason || "check storage"}`);
         }
+        render();
+      }
+    }
+  };
 
-        return `
-          <article class="item-row">
-            <div class="cover-box">${coverContent}</div>
-            <div>
-              <h3 class="item-title serif">${item.title}</h3>
-              <div class="item-author">${item.author}</div>
-              <div class="meta-line">${item.meta}</div>
-              <div class="action-row">${actionHtml}</div>
-            </div>
-          </article>
-        `;
-      }).join("");
+  function resolveUrl(baseUrl, target) {
+    if (!target) return "";
+    try { return new URL(target, baseUrl).href; }
+    catch (_) { return target; }
+  }
+
+  function normalizeCatalogItem(raw, sourceUrl) {
+    const type = raw.type === "audiobook" || raw.type === "video" ? raw.type : "ebook";
+    const id = String(raw.id || raw.title || Math.random().toString(36).slice(2, 8));
+    const title = raw.title || "Untitled";
+    const author = raw.author || "Rahul Mewada";
+    const thumbnailUrl = resolveUrl(sourceUrl, raw.thumbnailUrl || raw.thumbnail || raw.coverUrl || "");
+    const packageUrl = resolveUrl(sourceUrl, raw.downloadUrl || raw.packageUrl || raw.fileUrl || "");
+    const playlistId = raw.playlistId || "";
+    const videos = Array.isArray(raw.videos) ? raw.videos : [];
+    const streamUrl = raw.streamUrl || (playlistId ? `https://www.youtube.com/playlist?list=${playlistId}` : "");
+    const tag = raw.tag || (type === "ebook" ? "EPUB 3" : type === "audiobook" ? "MP3 AUDIO" : "VIDEO COURSE");
+    const meta = raw.meta || (
+      type === "video"
+        ? `SUBSCRIPTION • ${playlistId ? "YOUTUBE PLAYLIST" : "STREAM ONLY"} • NOT IN LOCAL LIBRARY`
+        : `${tag} • ${raw.size || "LOCAL"} • Local Library`
+    );
+
+    return {
+      id, type, tag, title, author, meta,
+      price: raw.price || (type === "video" ? "₹499/mo" : "₹199"),
+      thumbnailUrl, packageUrl, streamUrl, playlistId, videos
+    };
+  }
+
+  async function loadCatalogFromJson() {
+    const sourceUrl = resolveUrl(window.location.href, CATALOG_URL);
+    try {
+      const res = await fetch(sourceUrl, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data.items || data.courses || []);
+      if (!list.length) throw new Error("Empty catalog list");
+      CATALOG_ITEMS = list.map((entry) => normalizeCatalogItem(entry, sourceUrl));
+      catalogSource = "catalog.json";
+      render();
+    } catch (err) {
+      console.warn("catalog.json fallback active:", err);
+      CATALOG_ITEMS = ITEMS.map((entry) => normalizeCatalogItem(entry, window.location.href));
+      catalogSource = "fallback";
+      render();
+      showToast("Using built-in fallback catalog (catalog.json not loaded).");
+    }
+  }
+
+  function openAuth(isSignup = false) {
+    signupMode = isSignup;
+    document.getElementById("authTitle").textContent = isSignup ? "Sign Up" : "Log In";
+    document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Log In";
+    document.getElementById("nameField").style.display = isSignup ? "block" : "none";
+    document.getElementById("toggleAuthBtn").textContent = isSignup ? "Already have an account? Log In" : "Create Account (Sign Up)";
+    document.getElementById("logoutBtn").style.display = getUser() ? "inline-block" : "none";
+    document.getElementById("authModal").classList.add("open");
+  }
+
+  document.getElementById("authBtn").addEventListener("click", () => openAuth(false));
+  document.getElementById("closeAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.remove("open"));
+  document.getElementById("toggleAuthBtn").addEventListener("click", () => openAuth(!signupMode));
+
+  document.getElementById("authForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("authPass").value;
+    const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+    const users = readJson(STORE.users, {});
+
+    if (signupMode) {
+      if (users[email]) return showToast("Account already exists. Please Log In.");
+      users[email] = { name, email, pass };
+      writeJson(STORE.users, users);
+      localStorage.setItem(STORE.session, email);
+      showToast("Account created & logged in.");
+    } else {
+      const u = users[email];
+      if (!u || u.pass !== pass) return showToast("Invalid email or password.");
+      localStorage.setItem(STORE.session, email);
+      showToast(`Welcome, ${u.name}`);
     }
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentTab = btn.dataset.tab;
-        render();
+    document.getElementById("authModal").classList.remove("open");
+    postBridge({ type: "AUTH_CHANGED", email });
+    render();
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORE.session);
+    document.getElementById("authModal").classList.remove("open");
+    postBridge({ type: "AUTH_CHANGED", email: null });
+    showToast("Logged out.");
+    render();
+  });
+
+  function openDeepLink(path, params) {
+    const query = new URLSearchParams(params).toString();
+    window.location.href = `${DEEP_LINK_SCHEME}${path}?${query}`;
+  }
+
+  function handleItemAction(itemId) {
+    const user = getUser();
+    if (!user) {
+      showToast("Please Log In first.");
+      openAuth(false);
+      return;
+    }
+    const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+    if (!item) return;
+
+    if (item.type === "video") {
+      const subs = readJson(STORE.videoSubs, {});
+      const map = subs[user.email] || {};
+      map[item.id] = {
+        courseId: item.id, title: item.title, author: item.author,
+        thumbnailUrl: item.thumbnailUrl, playlistId: item.playlistId,
+        streamUrl: item.streamUrl, videos: item.videos
+      };
+      subs[user.email] = map;
+      writeJson(STORE.videoSubs, subs);
+
+      const sent = postBridge({
+        type: "VIDEO_SUBSCRIBED",
+        userEmail: user.email,
+        courseId: item.id, title: item.title, author: item.author,
+        thumbnailUrl: item.thumbnailUrl, playlistId: item.playlistId,
+        streamUrl: item.streamUrl, videos: item.videos,
+        storeInLocalLibrary: false
       });
+      if (!sent) openDeepLink("subscribe", { id: item.id, type: "video" });
+      showToast("Video course subscribed (stream only, not saved locally).");
+    } else {
+      const lib = readJson(STORE.localLib, {});
+      const list = lib[user.email] || [];
+      if (!list.some((x) => x.id === item.id)) {
+        list.push({
+          id: item.id, type: item.type, title: item.title,
+          author: item.author, thumbnailUrl: item.thumbnailUrl,
+          packageUrl: item.packageUrl, verifiedLocal: false
+        });
+        lib[user.email] = list;
+        writeJson(STORE.localLib, lib);
+      }
+
+      const sent = postBridge({
+        type: "SAVE_TO_LOCAL_LIBRARY",
+        userEmail: user.email,
+        item: {
+          id: item.id, type: item.type, title: item.title,
+          author: item.author, thumbnailUrl: item.thumbnailUrl,
+          packageUrl: item.packageUrl
+        }
+      });
+      if (!sent) openDeepLink("save", { id: item.id, type: item.type });
+      showToast(sent ? "Sent to app Local Library..." : "Opening Swadhyay app...");
+    }
+    render();
+  }
+
+  function openVideoStream(itemId) {
+    const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+    if (!item) return;
+    const sent = postBridge({
+      type: "OPEN_VIDEO_STREAM",
+      id: item.id, title: item.title, thumbnailUrl: item.thumbnailUrl,
+      playlistId: item.playlistId, streamUrl: item.streamUrl, videos: item.videos
+    });
+    if (!sent) openDeepLink("stream", { id: item.id });
+    showToast(`Streaming ${item.title}...`);
+  }
+
+  function openLocalItem(itemId) {
+    const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+    if (!item) return;
+    const user = getUser();
+    const ack = user ? readJson(STORE.nativeAck, {})[user.email]?.[item.id] : null;
+    const sent = postBridge({
+      type: "OPEN_LOCAL_ITEM",
+      id: item.id, typeName: item.type, title: item.title,
+      thumbnailUrl: item.thumbnailUrl, packageUrl: item.packageUrl,
+      localPath: ack?.localPath || ""
+    });
+    if (!sent) openDeepLink("library", { id: item.id });
+    showToast("Opening from Local Library...");
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+  });
+
+  document.getElementById("installAppBtn").addEventListener("click", async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      const choice = await deferredInstall.userChoice;
+      deferredInstall = null;
+      showToast(choice.outcome === "accepted" ? "Installing Swadhyay..." : "Install dismissed.");
+    } else {
+      postBridge({ type: "REQUEST_APP_INSTALL" });
+      showToast("Use browser menu -> Install App / Add to Home Screen.");
+    }
+  });
+
+  function render() {
+    const user = getUser();
+    const allLocal = readJson(STORE.localLib, {});
+    const allSubs = readJson(STORE.videoSubs, {});
+    const allAcks = readJson(STORE.nativeAck, {});
+    const localList = user ? (allLocal[user.email] || []) : [];
+    const userSubs = user ? (allSubs[user.email] || {}) : {};
+    const userAcks = user ? (allAcks[user.email] || {}) : {};
+    const subIds = new Set(Array.isArray(userSubs) ? userSubs : Object.keys(userSubs));
+    const localIds = new Set(localList.map((x) => x.id));
+
+    document.getElementById("userPill").textContent = user ? user.name : "Guest";
+    document.getElementById("authBtn").textContent = user ? "Account" : "Log In";
+
+    const epubCount = CATALOG_ITEMS.filter((i) => i.type === "ebook").length;
+    const audioCount = CATALOG_ITEMS.filter((i) => i.type === "audiobook").length;
+    const videoCount = CATALOG_ITEMS.filter((i) => i.type === "video").length;
+    const modeLabel = hasNativeBridge() ? "APP BRIDGE" : "WEB";
+
+    document.getElementById("cntAll").textContent = CATALOG_ITEMS.length;
+    document.getElementById("cntEbook").textContent = epubCount;
+    document.getElementById("cntAudio").textContent = audioCount;
+    document.getElementById("cntVideo").textContent = videoCount;
+    document.getElementById("countsSummary").textContent =
+      `${epubCount} EPUB • ${audioCount} AUDIO • ${subIds.size} VIDEO SUBS • ${modeLabel} • ${catalogSource.toUpperCase()}`;
+
+    const filtered = CATALOG_ITEMS.filter((item) => {
+      const tabOk = currentTab === "all" || item.type === currentTab;
+      const q = searchQuery.trim().toLowerCase();
+      const searchOk = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
+      return tabOk && searchOk;
     });
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
+    const listEl = document.getElementById("itemsList");
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div><h3 class="item-title serif">No matching items</h3><p class="item-author">Try another search or tab.</p></div></div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((item) => {
+      const ack = userAcks[item.id];
+      const isVerifiedLocal = ack?.status === "ready" || ack?.status === "saved";
+      const isFailedLocal = ack?.status === "failed" || ack?.status === "error";
+      const isLocal = localIds.has(item.id) && (!hasNativeBridge() || isVerifiedLocal || !ack);
+      const isSub = subIds.has(item.id);
+
+      const coverContent = item.thumbnailUrl
+        ? `<img src="${escapeHtml(item.thumbnailUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+        : `<span class="cover-tag">${escapeHtml(item.tag)}</span><span class="cover-title">${escapeHtml(item.author)}</span>`;
+
+      let actionHtml = "";
+      if (item.type === "video") {
+        actionHtml = isSub
+          ? `<button class="btn-action sub" type="button" data-action="stream" data-id="${escapeHtml(item.id)}">Watch Stream</button>`
+          : `<button class="btn-action sub" type="button" data-action="buy" data-id="${escapeHtml(item.id)}">Subscribe • ${escapeHtml(item.price)}</button>`;
+      } else if (isVerifiedLocal || (!hasNativeBridge() && isLocal)) {
+        actionHtml = `<button class="btn-action saved" type="button" data-action="open-local" data-id="${escapeHtml(item.id)}">Open Local</button>`;
+      } else if (isFailedLocal) {
+        actionHtml = `<button class="btn-action primary" type="button" data-action="buy" data-id="${escapeHtml(item.id)}">Retry • ${escapeHtml(item.price)}</button>`;
+      } else {
+        actionHtml = `<button class="btn-action primary" type="button" data-action="buy" data-id="${escapeHtml(item.id)}">Buy • ${escapeHtml(item.price)}</button>`;
+      }
+
+      return `
+        <article class="item-row">
+          <div class="cover-box">${coverContent}</div>
+          <div>
+            <h3 class="item-title serif">${escapeHtml(item.title)}</h3>
+            <div class="item-author">${escapeHtml(item.author)}</div>
+            <div class="meta-line">${escapeHtml(item.meta)}</div>
+            <div class="action-row">${actionHtml}</div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("itemsList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const { action, id } = btn.dataset;
+    if (action === "buy") handleItemAction(id);
+    else if (action === "open-local") openLocalItem(id);
+    else if (action === "stream") openVideoStream(id);
+  });
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTab = btn.dataset.tab;
       render();
     });
+  });
 
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchQuery = e.target.value;
     render();
-    loadCatalogFromJson();
-  </script>
+  });
+
+  render();
+  loadCatalogFromJson();
+</script>
+
 </body>
 </html>

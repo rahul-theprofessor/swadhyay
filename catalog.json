@@ -11,83 +11,40 @@
 "packageUrl": "solid-state-chemistry-ch1-crystal-structures.epub"
 },
 {
-"id": "chemconnect-calcination-roasting",
-"type": "video",
-"tag": "VIDEO COURSE",
-"title": "Calcination, Roasting and Smelting",
-"author": "ChemConnect by Rahul (Rahul Mewada)",
-"meta": "10:52 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
-"price": "₹199",
-"thumbnailUrl": "IMG_0743.PNG",
-"playlistId": "PLS28650sBHkU",
-"streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
-"videos": [
-{
-"id": "calcination-roasting-1",
-"title": "Calcination, Roasting and Smelting",
-"duration": "10:52",
-"youtubeId": ""
+  "id": "chemconnect-playlist-main",
+  "type": "video",
+  "tag": "VIDEO PLAYLIST",
+  "title": "ChemConnect by Rahul — Playlist",
+  "author": "Rahul Mewada",
+  "meta": "PLAYLIST • IN-APP STREAM • SCROLLABLE LESSONS",
+  "price": "₹199",
+  "thumbnailUrl": "IMG_0743.PNG",
+  "playlistId": "PLS28650sBHkU",
+  "streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
+  "videos": [
+    {
+      "id": "calcination-roasting-1",
+      "title": "Calcination, Roasting and Smelting",
+      "duration": "10:52",
+      "youtubeId": ""
+    },
+    {
+      "id": "khanij-ayask-dhatukarm-1",
+      "title": "Khanij, ayask aur Dhatukarm",
+      "duration": "17:24",
+      "youtubeId": ""
+    },
+    {
+      "id": "units-of-hardness-1",
+      "title": "Units of hardness",
+      "duration": "20:58",
+      "youtubeId": ""
+    },
+    {
+      "id": "boiler-problems-1",
+      "title": "Problems in boiler caused by hard water",
+      "duration": "11:54",
+      "youtubeId": ""
+    }
+  ]
 }
-]
-},
-{
-"id": "chemconnect-khanij-ayask-dhatukarm",
-"type": "video",
-"tag": "VIDEO COURSE",
-"title": "Khanij, ayask aur Dhatukarm",
-"author": "ChemConnect by Rahul (Rahul Mewada)",
-"meta": "17:24 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
-"price": "₹199",
-"thumbnailUrl": "IMG_0745.PNG",
-"playlistId": "PLS28650sBHkU",
-"streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
-"videos": [
-{
-"id": "khanij-ayask-dhatukarm-1",
-"title": "Khanij, ayask aur Dhatukarm",
-"duration": "17:24",
-"youtubeId": ""
-}
-]
-},
-{
-"id": "chemconnect-units-of-hardness",
-"type": "video",
-"tag": "VIDEO COURSE",
-"title": "Units of hardness",
-"author": "ChemConnect by Rahul (Rahul Mewada)",
-"meta": "20:58 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
-"price": "₹199",
-"thumbnailUrl": "",
-"playlistId": "PLS28650sBHkU",
-"streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
-"videos": [
-{
-"id": "units-of-hardness-1",
-"title": "Units of hardness",
-"duration": "20:58",
-"youtubeId": ""
-}
-]
-},
-{
-"id": "chemconnect-boiler-problems",
-"type": "video",
-"tag": "VIDEO COURSE",
-"title": "Problems in boiler caused by hard water",
-"author": "ChemConnect by Rahul (Rahul Mewada)",
-"meta": "11:54 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
-"price": "₹199",
-"thumbnailUrl": "",
-"playlistId": "PLS28650sBHkU",
-"streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
-"videos": [
-{
-"id": "boiler-problems-1",
-"title": "Problems in boiler caused by hard water",
-"duration": "11:54",
-"youtubeId": ""
-}
-]
-}
-]

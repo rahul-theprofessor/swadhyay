@@ -796,7 +796,7 @@
         CATALOG_ITEMS = [];
         catalogSource = "error";
         render();
-        showToast("catalog.json load nahi hua — URL, Pages status ya JSON comma check karein.");
+        showToast(`JSON load failed: ${err.name}: ${err.message}`);
       }
     }
 

@@ -1,5 +1,16 @@
 [
   {
+  "id": "solid-state-ch1",
+  "type": "ebook",
+  "tag": "EPUB 3",
+  "title": "Solid State Chemistry - Ch 1: Crystal Structures",
+  "author": "Rahul Mewada",
+  "meta": "EPUB 3 • Local Library",
+  "price": "₹299",
+  "thumbnailUrl": "",
+  "packageUrl": "solid-state-chemistry-ch1-crystal-structures.epub"
+  }
+  {
     "id": "chemconnect-calcination-roasting",
     "type": "video",
     "tag": "VIDEO COURSE",

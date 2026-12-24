@@ -1,68 +1,69 @@
 [
-{
-"id": "solid-state-ch1",
-"type": "ebook",
-"tag": "EPUB 3",
-"title": "Solid State Chemistry - Ch 1: Crystal Structures",
-"author": "Rahul Mewada",
-"meta": "EPUB 3 • Local Library",
-"price": "₹299",
-"thumbnailUrl": "",
-"packageUrl": "solid-state-chemistry-ch1-crystal-structures.epub"
-},
-{
-  "id": "chemconnect-playlist-main",
-  "type": "video",
-  "tag": "VIDEO PLAYLIST",
-  "title": "ChemConnect by Rahul — Playlist",
-  "author": "Rahul Mewada",
-  "meta": "PLAYLIST • IN-APP STREAM • SCROLLABLE LESSONS",
-  "price": "₹199",
-  "thumbnailUrl": "IMG_0743.PNG",
-  "playlistId": "PLS28650sBHkU",
-  "streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
-  "videos": [
-    {
-      "id": "calcination-roasting-1",
-      "title": "Calcination, Roasting and Smelting",
-      "duration": "10:52",
-      "youtubeId": "https://youtu.be/0REYKE0s8no"
-    },
-    {
-      "id": "khanij-ayask-dhatukarm-1",
-      "title": "Khanij, ayask aur Dhatukarm",
-      "duration": "17:24",
-      "youtubeId": "https://youtu.be/JfAerKoiKeQ"
-    },
-    {
-      "id": "units-of-hardness-1",
-      "title": "Units of hardness",
-      "duration": "20:58",
-      "youtubeId": "https://youtu.be/cd-3kc7LOQ4"
-    },
-    {
-      "id": "boiler-problems-1",
-      "title": "Problems in boiler caused by hard water",
-      "duration": "11:54",
-      "youtubeId": "https://youtu.be/D_vMeSCulmE"
-    },
-     {
-      "id": "hardness-of-water-1",
-      "title": "Hardness of Water",
-      "duration": "10:25",
-      "youtubeId": "https://youtu.be/ZNy5gilBWWg"
-    },
-     {
-      "id": "source-of-water-1",
-      "title": "sources of Water",
-      "duration": "27:33",
-      "youtubeId": "https://youtu.be/5qCnevPkIb4"
-    },
-     {
-      "id": "parts-per-million-1",
-      "title": "sources of Water",
-      "duration": "10:26",
-      "youtubeId": "https://youtu.be/4tueLaXZNSs"
-     }
-  ]
-}
+  {
+    "id": "solid-state-ch1",
+    "type": "ebook",
+    "tag": "EPUB 3",
+    "title": "Solid State Chemistry - Ch 1: Crystal Structures",
+    "author": "Rahul Mewada",
+    "meta": "EPUB 3 • Local Library",
+    "price": "₹299",
+    "thumbnailUrl": "",
+    "packageUrl": "solid-state-chemistry-ch1-crystal-structures.epub"
+  },
+  {
+    "id": "chemconnect-playlist-main",
+    "type": "video",
+    "tag": "VIDEO PLAYLIST",
+    "title": "ChemConnect by Rahul — Playlist",
+    "author": "Rahul Mewada",
+    "meta": "PLAYLIST • IN-APP STREAM • SCROLLABLE LESSONS",
+    "price": "₹199",
+    "thumbnailUrl": "IMG_0743.PNG",
+    "playlistId": "PLS28650sBHkU",
+    "streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
+    "videos": [
+      {
+        "id": "calcination-roasting-1",
+        "title": "Calcination, Roasting and Smelting",
+        "duration": "10:52",
+        "youtubeId": "0REYKE0s8no"
+      },
+      {
+        "id": "khanij-ayask-dhatukarm-1",
+        "title": "Khanij, ayask aur Dhatukarm",
+        "duration": "17:24",
+        "youtubeId": "JfAerKoiKeQ"
+      },
+      {
+        "id": "units-of-hardness-1",
+        "title": "Units of hardness",
+        "duration": "20:58",
+        "youtubeId": "cd-3kc7LOQ4"
+      },
+      {
+        "id": "boiler-problems-1",
+        "title": "Problems in boiler caused by hard water",
+        "duration": "11:54",
+        "youtubeId": "D_vMeSCulmE"
+      },
+      {
+        "id": "hardness-of-water-1",
+        "title": "Hardness of Water",
+        "duration": "10:25",
+        "youtubeId": "ZNy5gilBWWg"
+      },
+      {
+        "id": "source-of-water-1",
+        "title": "Sources of Water",
+        "duration": "27:33",
+        "youtubeId": "5qCnevPkIb4"
+      },
+      {
+        "id": "parts-per-million-1",
+        "title": "Parts per million",
+        "duration": "10:26",
+        "youtubeId": "4tueLaXZNSs"
+      }
+    ]
+  }
+]

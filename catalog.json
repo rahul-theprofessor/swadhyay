@@ -1,163 +1,82 @@
-{
-  "name": "Swadhyay Digital Catalog",
-  "updatedAt": "2026-12-22",
-  "books": [
-    {
-      "id": "cloud-harmonic-physics-epub3",
-      "type": "ebook",
-      "title": "Harmonic Resonance & Wave Optics",
-      "author": "Dr. Elena Rostova",
-      "category": "Physics & Math",
-      "format": "EPUB 3",
-      "price": "₹299",
-      "fileSize": 3985,
-      "coverUrl": "demo-catalog/covers/harmonic-physics.svg",
-      "fileUrl": "demo-catalog/harmonic-physics.epub",
-      "description": "An interactive EPUB 3 monograph exploring standing waves, superposition, and harmonic interference patterns.",
-      "storeInLocalLibrary": true
-    },
-    {
-      "id": "cloud-stoic-meditations-epub3",
-      "type": "ebook",
-      "title": "Letters on Quiet Contemplation",
-      "author": "Marcus Aurelius & Seneca",
-      "category": "Philosophy",
-      "format": "EPUB 3",
-      "price": "Free",
-      "fileSize": 3750,
-      "coverUrl": "demo-catalog/covers/stoic-meditations.svg",
-      "fileUrl": "demo-catalog/stoic-meditations.epub",
-      "description": "Curated reflections on composure, deliberate attention, and reading at your own unhurried pace.",
-      "storeInLocalLibrary": true
-    },
-    {
-      "id": "cloud-botanical-atlas-epub3",
-      "type": "ebook",
-      "title": "Field Atlas of Alpine Flora",
-      "author": "Prof. Aarav Kulkarni",
-      "category": "Natural History",
-      "format": "EPUB 3",
-      "price": "₹249",
-      "fileSize": 3238,
-      "coverUrl": "demo-catalog/covers/botanical-atlas.svg",
-      "fileUrl": "demo-catalog/botanical-atlas.epub",
-      "description": "Botanical notes and vector diagrams documenting resilient high-altitude flora across Himalayan meadows.",
-      "storeInLocalLibrary": true
-    },
-    {
-      "id": "cloud-upanishad-reflections-mp3",
-      "type": "audiobook",
-      "title": "Evening Reflections on Swadhyay",
-      "author": "Acharya Devendra Sharma",
-      "category": "Philosophy",
-      "format": "MP3",
-      "price": "₹199",
-      "fileSize": 127721,
-      "coverUrl": "demo-catalog/covers/upanishad-reflections.svg",
-      "fileUrl": "demo-catalog/upanishad-reflections.mp3",
-      "description": "Spoken reflections on self-study, mindful listening, and daily contemplation for offline playback.",
-      "duration": 8,
-      "album": "Swadhyay Audio Archive",
-      "storeInLocalLibrary": true
-    },
-    {
-      "id": "cloud-cosmic-perspective-mp3",
-      "type": "audiobook",
-      "title": "Lectures on Deep Space & Time",
-      "author": "Dr. Meera Subramanian",
-      "category": "Physics & Math",
-      "format": "MP3",
-      "price": "Free",
-      "fileSize": 96026,
-      "coverUrl": "demo-catalog/covers/cosmic-perspective-audio.svg",
-      "fileUrl": "demo-catalog/cosmic-perspective-audio.mp3",
-      "description": "Audio essays on relativistic time dilation, stellar lifecycles, and observational cosmology.",
-      "duration": 6,
-      "album": "Swadhyay Audio Lectures",
-      "storeInLocalLibrary": true
-    }
-  ],
-  "videoCourses": [
-    {
-      "id": "quantum-solid-state-course",
-      "type": "video",
-      "title": "Quantum & Solid State Lecture Series",
-      "author": "Rahul Mewada",
-      "category": "Chemistry & Physics",
-      "price": "₹499/mo",
-      "thumbnailUrl": "demo-catalog/covers/quantum-solid-state-course.svg",
-      "playlistId": "PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
-      "description": "Structured lecture series covering crystal lattices, reciprocal space, band structure, and wave-particle intuition. Streamed over HTTPS via YouTube; never stored in local library.",
-      "storeInLocalLibrary": false,
-      "videos": [
-        {
-          "videoId": "M7lc1UVf-VE",
-          "title": "01. Crystal Lattices & Unit Cells",
-          "duration": "18:24"
-        },
-        {
-          "videoId": "ysz5S6PUM-U",
-          "title": "02. Bragg Diffraction & X-Ray Geometry",
-          "duration": "22:10"
-        },
-        {
-          "videoId": "jNQXAC9IVRw",
-          "title": "03. Band Theory & Semiconductor Gaps",
-          "duration": "16:45"
-        }
-      ]
-    },
-    {
-      "id": "applied-chemistry-revision-course",
-      "type": "video",
-      "title": "Applied Chemistry Revision Seminars",
-      "author": "Rahul Mewada",
-      "category": "Chemistry",
-      "price": "₹349/mo",
-      "thumbnailUrl": "demo-catalog/covers/applied-chemistry-course.svg",
-      "playlistId": "PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
-      "description": "Focused seminar walkthroughs for thermodynamics, electrochemical cells, and exam-ready derivations. Streaming subscription only.",
-      "storeInLocalLibrary": false,
-      "videos": [
-        {
-          "videoId": "M7lc1UVf-VE",
-          "title": "01. Chemical Thermodynamics Overview",
-          "duration": "15:40"
-        },
-        {
-          "videoId": "jNQXAC9IVRw",
-          "title": "02. Nernst Equation & Cell Potentials",
-          "duration": "19:15"
-        },
-        {
-          "videoId": "ysz5S6PUM-U",
-          "title": "03. Corrosion Kinetics & Prevention",
-          "duration": "14:52"
-        }
-      ]
-    },
-    {
-      "id": "contemplative-study-course",
-      "type": "video",
-      "title": "Foundations of Contemplative Study",
-      "author": "Acharya Devendra Sharma",
-      "category": "Philosophy",
-      "price": "Free",
-      "thumbnailUrl": "demo-catalog/covers/contemplative-study-course.svg",
-      "description": "Practical talks on slow reading, margin annotation, and integrating reflection into daily study habits. Streamed directly from YouTube.",
-      "storeInLocalLibrary": false,
-      "videos": [
-        {
-          "videoId": "M7lc1UVf-VE",
-          "title": "01. Reading Slowly in a Noisy Era",
-          "duration": "12:30"
-        },
-        {
-          "videoId": "ysz5S6PUM-U",
-          "title": "02. Building a Personal Study Rhythm",
-          "duration": "17:05"
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "id": "chemconnect-calcination-roasting",
+    "type": "video",
+    "tag": "VIDEO COURSE",
+    "title": "Calcination, Roasting and Smelting",
+    "author": "ChemConnect by Rahul (Rahul Mewada)",
+    "meta": "10:52 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
+    "price": "₹199",
+    "thumbnailUrl": "IMG_0743.PNG",
+    "playlistId": "",
+    "streamUrl": "https://www.youtube.com/@rahul_theprofessor",
+    "videos": [
+      {
+        "id": "calcination-roasting-1",
+        "title": "Calcination, Roasting and Smelting",
+        "duration": "10:52",
+        "youtubeId": ""
+      }
+    ]
+  },
+  {
+    "id": "chemconnect-khanij-ayask-dhatukarm",
+    "type": "video",
+    "tag": "VIDEO COURSE",
+    "title": "Khanij, ayask aur Dhatukarm",
+    "author": "ChemConnect by Rahul (Rahul Mewada)",
+    "meta": "17:24 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
+    "price": "₹199",
+    "thumbnailUrl": "IMG_0745.PNG",
+    "playlistId": "",
+    "streamUrl": "https://www.youtube.com/@rahul_theprofessor",
+    "videos": [
+      {
+        "id": "khanij-ayask-dhatukarm-1",
+        "title": "Khanij, ayask aur Dhatukarm",
+        "duration": "17:24",
+        "youtubeId": ""
+      }
+    ]
+  },
+  {
+    "id": "chemconnect-units-of-hardness",
+    "type": "video",
+    "tag": "VIDEO COURSE",
+    "title": "Units of hardness",
+    "author": "ChemConnect by Rahul (Rahul Mewada)",
+    "meta": "20:58 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
+    "price": "₹199",
+    "thumbnailUrl": "",
+    "playlistId": "",
+    "streamUrl": "https://www.youtube.com/@rahul_theprofessor",
+    "videos": [
+      {
+        "id": "units-of-hardness-1",
+        "title": "Units of hardness",
+        "duration": "20:58",
+        "youtubeId": ""
+      }
+    ]
+  },
+  {
+    "id": "chemconnect-boiler-problems",
+    "type": "video",
+    "tag": "VIDEO COURSE",
+    "title": "Problems in boiler caused by hard water",
+    "author": "ChemConnect by Rahul (Rahul Mewada)",
+    "meta": "11:54 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
+    "price": "₹199",
+    "thumbnailUrl": "",
+    "playlistId": "",
+    "streamUrl": "https://www.youtube.com/@rahul_theprofessor",
+    "videos": [
+      {
+        "id": "boiler-problems-1",
+        "title": "Problems in boiler caused by hard water",
+        "duration": "11:54",
+        "youtubeId": ""
+      }
+    ]
+  }
+]

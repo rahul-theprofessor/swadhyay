@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Swadhyay — Storefront &amp; Online Catalog</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #090a0d;
+      --surface-elevated: #0f1116;
+      --ink: #f6f2e9;
+      --muted: #a3a9b3;
+      --gold: #d4953a;
+      --gold-soft: rgba(212, 149, 58, 0.14);
+      --line: rgba(255, 255, 255, 0.16);
+      --line-strong: rgba(255, 255, 255, 0.42);
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
+      --max-w: 840px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .bridge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--muted);
+      display: inline-block;
+    }
+
+    .bridge-dot.connected {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ghost-link {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .ghost-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px 20px 88px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 14px 0 30px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .wordmark {
+      margin: 0 0 22px;
+      font-size: clamp(2.8rem, 7.5vw, 4.4rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1.02;
+    }
+
+    .install-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(9, 10, 13, 0.92);
+      color: var(--ink);
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .install-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .search-block {
+      margin: 14px 0 30px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      padding: 10px 2px 12px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #6f7682;
+    }
+
+    .search-input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .archive-head {
+      margin-bottom: 18px;
+    }
+
+    .archive-title {
+      margin: 4px 0 8px;
+      font-size: clamp(2.25rem, 5vw, 3.15rem);
+      font-weight: 400;
+      line-height: 1.04;
+      color: var(--ink);
+    }
+
+    .counts-row {
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 0 0 auto;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .tab-btn span {
+      margin-left: 6px;
+      font-size: 0.78rem;
+      color: #777f8c;
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -13px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .item-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 152px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 8px;
+      scroll-margin-top: 72px;
+    }
+
+    .cover-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #12161e;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .cover-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cover-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .item-title {
+      margin: 0 0 5px;
+      font-size: 1.44rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .item-author {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 10px;
+    }
+
+    .meta-line {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8f96a3;
+      margin-bottom: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .status-pill.ready {
+      color: var(--accent-green);
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .status-pill.downloading {
+      color: var(--gold);
+      border-color: rgba(212, 149, 58, 0.45);
+      background: var(--gold-soft);
+    }
+
+    .status-pill.failed {
+      color: var(--accent-red);
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .playlist-scroll {
+      margin: 0 0 14px;
+      max-height: 136px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      background: #050608;
+      padding: 4px 10px;
+    }
+
+    .playlist-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.83rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .playlist-row:last-child {
+      border-bottom: none;
+    }
+
+    .playlist-row:hover {
+      color: var(--gold);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-action {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-action:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-action.primary {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-action.saved {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .btn-action.sub {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .btn-action.danger {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #0b0d12;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #000000;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #11151d;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      display: none;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .item-row {
+        grid-template-columns: 1fr;
+      }
+      .cover-box {
+        max-width: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <span class="bridge-dot" id="bridgeDot" title="App bridge status"></span>
+      <span>Swadhyay</span>
+      <span style="color: var(--muted); font-weight: 400;">Online Catalog</span>
+    </div>
+    <div class="top-actions">
+      <span id="userPill" style="color: var(--muted);">Guest</span>
+      <button class="ghost-link" id="authBtn" type="button">Log In</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Read At Your Own Pace</div>
+      <h1 class="wordmark serif">Swadhyay</h1>
+      <button class="install-pill" id="installAppBtn" type="button">
+        <span>&#8681;</span>
+        <span>Install App</span>
+      </button>
+    </section>
+
+    <div class="search-block">
+      <div class="eyebrow" style="margin-bottom: 4px;">Find A Volume</div>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Search title or author..."
+        aria-label="Search title or author"
+      />
+    </div>
+
+    <div class="archive-head" id="catalogSection">
+      <div class="eyebrow">Editions</div>
+      <h2 class="archive-title serif">Store.</h2>
+      <div class="counts-row" id="countsSummary">0 EPUB &bull; 0 AUDIO &bull; 0 VIDEO COURSES</div>
+    </div>
+
+    <nav class="tabs" aria-label="Content categories">
+      <button class="tab-btn active" data-tab="all" type="button">All <span id="cntAll">0</span></button>
+      <button class="tab-btn" data-tab="ebook" type="button">E-Books (EPUB 3) <span id="cntEbook">0</span></button>
+      <button class="tab-btn" data-tab="audiobook" type="button">Audiobooks (MP3) <span id="cntAudio">0</span></button>
+      <button class="tab-btn" data-tab="video" type="button">Video Courses <span id="cntVideo">0</span></button>
+    </nav>
+
+    <section id="itemsList" class="item-list"></section>
+  </main>
+
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="serif" id="authTitle" style="margin: 0 0 14px; font-size: 1.6rem; font-weight: 400;">Log In</h3>
+      <form id="authForm">
+        <div class="field" id="nameField" style="display: none;">
+          <label for="authName">Full Name</label>
+          <input id="authName" type="text" placeholder="Rahul Mewada" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required placeholder="rahul@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <div class="action-row" style="justify-content: flex-end; margin-top: 14px;">
+          <button class="btn-action" type="button" id="closeAuthBtn">Cancel</button>
+          <button class="btn-action primary" type="submit" id="authSubmitBtn">Log In</button>
+        </div>
+      </form>
+      <div class="action-row" style="margin-top: 12px;">
+        <button class="ghost-link" type="button" id="toggleAuthBtn">Create Account (Sign Up)</button>
+        <button class="ghost-link" type="button" id="logoutBtn" style="display: none;">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+const CATALOG_URL = "https://rahul-theprofessor.github.io/swadhyay/catalog.json";
+    const DEEP_LINK_SCHEME = "swadhyay://";
+    const ANDROID_APK_URL = "https://swadhyay.ai.studio/"; // Optional: GitHub Releases .apk URL for direct Android download
+    const STORE = {
+      users: "swadhyay_users_v1",
+      session: "swadhyay_session_v1",
+      // Mirrors ONLY what the app confirms via ack (never assumed downloaded before download call)
+      nativeAck: "swadhyay_native_ack_v1",
+      // Stores subscribed playlist state (thumbnail saved locally, videos stream online)
+      videoSubs: "swadhyay_video_subs_v1"
+    };
+
+    let currentTab = "all";
+    let searchQuery = "";
+    let signupMode = false;
+    let deferredInstall = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function readJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch (_) { return fallback; }
+    }
+
+    function writeJson(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function getUser() {
+      const email = localStorage.getItem(STORE.session);
+      if (!email) return null;
+      return readJson(STORE.users, {})[email] || null;
+    }
+
+    function getUserEmailKey() {
+      const user = getUser();
+      return (user?.email || "guest").trim().toLowerCase();
+    }
+
+    function hasNativeBridge() {
+      return Boolean(
+        window.AndroidReaderBridge?.onStoreEvent ||
+        window.webkit?.messageHandlers?.epubBridge
+      );
+    }
+
+    function postBridge(payload) {
+      let sent = false;
+      if (window.AndroidReaderBridge?.onStoreEvent) {
+        window.AndroidReaderBridge.onStoreEvent(JSON.stringify(payload));
+        sent = true;
+      }
+      if (window.webkit?.messageHandlers?.epubBridge) {
+        window.webkit.messageHandlers.epubBridge.postMessage(payload);
+        sent = true;
+      }
+      return sent;
+    }
+
+    function getAckEntry(emailKey, itemId) {
+      return readJson(STORE.nativeAck, {})[emailKey]?.[itemId] || null;
+    }
+
+    function setAckEntry(emailKey, itemId, entry) {
+      const all = readJson(STORE.nativeAck, {});
+      all[emailKey] = all[emailKey] || {};
+      all[emailKey][itemId] = { ...entry, updatedAt: Date.now() };
+      writeJson(STORE.nativeAck, all);
+    }
+
+    // Native App -> WebView Ack Callback
+    // Expected payload:
+    //   { type: "SAVE_TO_LOCAL_LIBRARY_ACK", userEmail, itemId, status: "downloading"|"ready"|"error"|"failed", localPath?, localThumbnailPath?, reason? }
+    //   { type: "VIDEO_THUMBNAIL_ACK", userEmail, courseId, status: "ready"|"error", localThumbnailPath?, reason? }
+    //   { type: "SYNC_LOCAL_LIBRARY", userEmail, items: [{ itemId, status, localPath, localThumbnailPath }] }
+    window.SwadhyayStore = {
+      onStoreAck(rawPayload) {
+        let ack;
+        try {
+          ack = typeof rawPayload === "string" ? JSON.parse(rawPayload) : (rawPayload || {});
+        } catch (_) {
+          return;
+        }
+        const emailKey = (ack.userEmail || getUserEmailKey()).trim().toLowerCase();
+
+        if (ack.type === "SAVE_TO_LOCAL_LIBRARY_ACK" && ack.itemId) {
+          const status = ack.status === "saved" ? "ready" : (ack.status || "error");
+          setAckEntry(emailKey, ack.itemId, {
+            kind: "local_file",
+            status,
+            localPath: ack.localPath || "",
+            localThumbnailPath: ack.localThumbnailPath || "",
+            reason: ack.reason || ""
+          });
+          if (status === "ready") {
+            showToast("Downloaded & saved in My Library (Offline Ready).");
+          } else if (status === "downloading") {
+            showToast("Downloading to My Library...");
+          } else {
+            showToast(`Download failed: ${ack.reason || "please retry"}`);
+          }
+          render();
+          return;
+        }
+
+        if (ack.type === "VIDEO_THUMBNAIL_ACK" && ack.courseId) {
+          const status = ack.status === "saved" ? "ready" : (ack.status || "error");
+          setAckEntry(emailKey, ack.courseId, {
+            kind: "video_thumbnail",
+            status,
+            localThumbnailPath: ack.localThumbnailPath || "",
+            reason: ack.reason || ""
+          });
+          if (status === "ready") {
+            showToast("Course thumbnail saved offline. Videos stream online.");
+          } else {
+            showToast(`Thumbnail save failed: ${ack.reason || "online preview active"}`);
+          }
+          render();
+          return;
+        }
+
+        if (ack.type === "SYNC_LOCAL_LIBRARY" && Array.isArray(ack.items)) {
+          ack.items.forEach((it) => {
+            if (!it?.itemId) return;
+            setAckEntry(emailKey, it.itemId, {
+              kind: it.kind || "local_file",
+              status: it.status === "saved" ? "ready" : (it.status || "ready"),
+              localPath: it.localPath || "",
+              localThumbnailPath: it.localThumbnailPath || "",
+              reason: ""
+            });
+          });
+          render();
+        }
+      }
+    };
+
+    function resolveUrl(baseUrl, target) {
+      if (!target) return "";
+      try { return new URL(target, baseUrl).href; }
+      catch (_) { return target; }
+    }
+
+    function normalizeCatalogItem(raw, sourceUrl) {
+      const type = raw.type === "audiobook" || raw.type === "video" ? raw.type : "ebook";
+      const id = String(raw.id || raw.title || Math.random().toString(36).slice(2, 8));
+      const title = raw.title || "Untitled";
+      const author = raw.author || "Rahul Mewada";
+      const thumbnailUrl = resolveUrl(sourceUrl, raw.thumbnailUrl || raw.thumbnail || raw.coverUrl || "");
+      const packageUrl = resolveUrl(sourceUrl, raw.downloadUrl || raw.packageUrl || raw.fileUrl || "");
+      const playlistId = raw.playlistId || "";
+      const videos = Array.isArray(raw.videos) ? raw.videos : [];
+      const streamUrl = raw.streamUrl || (playlistId ? `https://www.youtube.com/playlist?list=${playlistId}` : "");
+      const tag = raw.tag || (type === "ebook" ? "EPUB 3" : type === "audiobook" ? "MP3 AUDIO" : "VIDEO PLAYLIST");
+      const meta = raw.meta || (
+        type === "video"
+          ? "THUMBNAIL OFFLINE • VIDEOS STREAM ONLINE"
+          : `${tag} • ${raw.size || "OFFLINE FILE"} • My Library`
+      );
+
+      return {
+        id, type, tag, title, author, meta,
+        price: raw.price || (type === "video" ? "₹199" : "₹299"),
+        thumbnailUrl, packageUrl, streamUrl, playlistId, videos
+      };
+    }
+
+    async function loadCatalogFromJson() {
+  const bust = `t=${Date.now()}`;
+  const sourceUrl = `${CATALOG_URL}${CATALOG_URL.includes("?") ? "&" : "?"}${bust}`;
+  try {
+    const res = await fetch(sourceUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.items || data.courses || []);
+    if (!list.length) throw new Error("Empty catalog list");
+    CATALOG_ITEMS = list.map((entry) => normalizeCatalogItem(entry, CATALOG_URL));
+    catalogSource = "github-pages";
+    render();
+  } catch (err) {
+    console.warn("GitHub catalog.json load failed:", err);
+    catalogSource = "fallback";
+    render();
+    showToast("GitHub catalog.json load nahi hua — JSON syntax ya Pages check karein.");
+  }
+}
+
+    function openAuth(isSignup = false) {
+      signupMode = isSignup;
+      document.getElementById("authTitle").textContent = isSignup ? "Sign Up" : "Log In";
+      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Log In";
+      document.getElementById("nameField").style.display = isSignup ? "block" : "none";
+      document.getElementById("toggleAuthBtn").textContent = isSignup ? "Already have an account? Log In" : "Create Account (Sign Up)";
+      document.getElementById("logoutBtn").style.display = getUser() ? "inline-block" : "none";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    document.getElementById("authBtn").addEventListener("click", () => openAuth(false));
+    document.getElementById("closeAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.remove("open"));
+    document.getElementById("toggleAuthBtn").addEventListener("click", () => openAuth(!signupMode));
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value;
+      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+      const users = readJson(STORE.users, {});
+
+      if (signupMode) {
+        if (users[email]) return showToast("Account already exists. Please Log In.");
+        users[email] = { name, email, pass };
+        writeJson(STORE.users, users);
+        localStorage.setItem(STORE.session, email);
+        showToast("Account created & logged in.");
+      } else {
+        const u = users[email];
+        if (!u || u.pass !== pass) return showToast("Invalid email or password.");
+        localStorage.setItem(STORE.session, email);
+        showToast(`Welcome, ${u.name}`);
+      }
+
+      document.getElementById("authModal").classList.remove("open");
+      postBridge({ type: "AUTH_CHANGED", email });
+      render();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORE.session);
+      document.getElementById("authModal").classList.remove("open");
+      postBridge({ type: "AUTH_CHANGED", email: null });
+      showToast("Logged out.");
+      render();
+    });
+
+    function openDeepLink(path, params) {
+      const query = new URLSearchParams(params).toString();
+      window.location.href = `${DEEP_LINK_SCHEME}${path}?${query}`;
+    }
+
+    // Explicitly triggers download to app's local storage + My Library.
+    // Nothing is marked offline/ready in My Library until the app sends a "ready" ack.
+    function triggerDownloadToLibrary(itemId) {
+      const user = getUser();
+      if (!user) {
+        showToast("Please Log In first.");
+        openAuth(false);
+        return;
+      }
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+      const emailKey = user.email.trim().toLowerCase();
+
+      if (item.type === "video") {
+        const subs = readJson(STORE.videoSubs, {});
+        const map = subs[emailKey] || {};
+        map[item.id] = {
+          courseId: item.id,
+          title: item.title,
+          author: item.author,
+          thumbnailUrl: item.thumbnailUrl,
+          playlistId: item.playlistId,
+          streamUrl: item.streamUrl,
+          videos: item.videos
+        };
+        subs[emailKey] = map;
+        writeJson(STORE.videoSubs, subs);
+
+        setAckEntry(emailKey, item.id, {
+          kind: "video_thumbnail",
+          status: "downloading",
+          localThumbnailPath: "",
+          reason: ""
+        });
+
+        const payload = {
+          type: "VIDEO_SUBSCRIBED",
+          userEmail: emailKey,
+          courseId: item.id,
+          title: item.title,
+          author: item.author,
+          thumbnailUrl: item.thumbnailUrl,
+          playlistId: item.playlistId,
+          streamUrl: item.streamUrl,
+          videos: item.videos,
+          // CRITICAL: save ONLY thumbnail to My Library; do NOT download video files
+          saveThumbnailToLocalLibrary: true,
+          downloadVideo: false,
+          storeInLocalLibrary: false
+        };
+
+        const sent = postBridge(payload);
+        if (!sent) openDeepLink("subscribe", { id: item.id, playlistId: item.playlistId });
+        showToast(sent ? "Saving playlist thumbnail locally (videos stay online)..." : "Opening Swadhyay app...");
+      } else {
+        setAckEntry(emailKey, item.id, {
+          kind: "local_file",
+          status: "downloading",
+          localPath: "",
+          localThumbnailPath: "",
+          reason: ""
+        });
+
+        const payload = {
+          type: "SAVE_TO_LOCAL_LIBRARY",
+          userEmail: emailKey,
+          item: {
+            id: item.id,
+            type: item.type,
+            title: item.title,
+            author: item.author,
+            thumbnailUrl: item.thumbnailUrl,
+            packageUrl: item.packageUrl,
+            saveThumbnailToLocalLibrary: true
+          }
+        };
+
+        const sent = postBridge(payload);
+        if (!sent) {
+          openDeepLink("download", { id: item.id, type: item.type, url: item.packageUrl });
+          setAckEntry(emailKey, item.id, {
+            kind: "local_file",
+            status: "failed",
+            localPath: "",
+            reason: "Open inside Swadhyay app to download offline"
+          });
+        } else {
+          showToast("Downloading file & cover to My Library...");
+        }
+      }
+      render();
+    }
+
+    // Plays video / playlist online natively inside Swadhyay (never downloads video binary)
+    function openVideoStream(itemId, videoId = "") {
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+      const payload = {
+        type: "OPEN_VIDEO_STREAM",
+        id: item.id,
+        title: item.title,
+        thumbnailUrl: item.thumbnailUrl,
+        playlistId: item.playlistId,
+        videoId,
+        streamUrl: item.streamUrl,
+        videos: item.videos || [],
+        downloadVideo: false,
+        streamOnlineOnly: true
+      };
+      const sent = postBridge(payload);
+      if (!sent) openDeepLink("stream", { id: item.id, playlistId: item.playlistId, videoId });
+      showToast(`Streaming online in Swadhyay: ${item.title}`);
+    }
+
+    function openLocalItem(itemId) {
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+      const ack = getAckEntry(getUserEmailKey(), item.id);
+      const sent = postBridge({
+        type: "OPEN_LOCAL_ITEM",
+        id: item.id,
+        typeName: item.type,
+        title: item.title,
+        thumbnailUrl: item.thumbnailUrl,
+        localPath: ack?.localPath || "",
+        localThumbnailPath: ack?.localThumbnailPath || "",
+        packageUrl: item.packageUrl
+      });
+      if (!sent) openDeepLink("library", { id: item.id });
+      showToast("Opening offline file from My Library...");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+    });
+
+    document.getElementById("installAppBtn").addEventListener("click", async () => {
+      if (postBridge({ type: "REQUEST_APP_INSTALL" })) {
+        showToast("Opening Swadhyay installer...");
+        return;
+      }
+      if (/android/i.test(navigator.userAgent) && ANDROID_APK_URL) {
+        window.location.href = ANDROID_APK_URL;
+        showToast("Downloading Swadhyay APK...");
+        return;
+      }
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        const choice = await deferredInstall.userChoice;
+        deferredInstall = null;
+        showToast(choice.outcome === "accepted" ? "Installing Swadhyay..." : "Install dismissed.");
+        return;
+      }
+      showToast("Use browser menu -> Install App / Add to Home Screen.");
+    });
+
+    function render() {
+      const user = getUser();
+      const emailKey = getUserEmailKey();
+      const allSubs = readJson(STORE.videoSubs, {});
+      const userSubs = user ? (allSubs[emailKey] || {}) : {};
+      const subIds = new Set(Array.isArray(userSubs) ? userSubs : Object.keys(userSubs));
+      const connected = hasNativeBridge();
+
+      document.getElementById("bridgeDot").classList.toggle("connected", connected);
+      document.getElementById("userPill").textContent = user ? user.name : "Guest";
+      document.getElementById("authBtn").textContent = user ? "Account" : "Log In";
+
+      const epubCount = CATALOG_ITEMS.filter((i) => i.type === "ebook").length;
+      const audioCount = CATALOG_ITEMS.filter((i) => i.type === "audiobook").length;
+      const videoCount = CATALOG_ITEMS.filter((i) => i.type === "video").length;
+      const modeLabel = connected ? "APP CONNECTED" : "WEB MODE";
+
+      document.getElementById("cntAll").textContent = CATALOG_ITEMS.length;
+      document.getElementById("cntEbook").textContent = epubCount;
+      document.getElementById("cntAudio").textContent = audioCount;
+      document.getElementById("cntVideo").textContent = videoCount;
+      document.getElementById("countsSummary").textContent =
+        `${epubCount} EPUB • ${audioCount} AUDIO • ${videoCount} VIDEO • ${modeLabel} • ${catalogSource.toUpperCase()}`;
+
+      const filtered = CATALOG_ITEMS.filter((item) => {
+        const tabOk = currentTab === "all" || item.type === currentTab;
+        const q = searchQuery.trim().toLowerCase();
+        const searchOk = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
+        return tabOk && searchOk;
+      });
+
+      const listEl = document.getElementById("itemsList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div><h3 class="item-title serif">No matching items</h3><p class="item-author">Try another search or tab.</p></div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const ack = user ? getAckEntry(emailKey, item.id) : null;
+        const isReady = ack?.status === "ready";
+        const isDownloading = ack?.status === "downloading";
+        const isFailed = ack?.status === "failed" || ack?.status === "error";
+        const isSub = subIds.has(item.id);
+
+        const coverContent = item.thumbnailUrl
+          ? `<img src="${escapeHtml(item.thumbnailUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+          : `<span class="cover-tag">${escapeHtml(item.tag)}</span><span class="cover-title">${escapeHtml(item.author)}</span>`;
+
+        let statusHtml = "";
+        if (item.type === "video") {
+          if (isReady) {
+            statusHtml = `<div class="status-pill ready">Thumbnail Offline &bull; Streams Online</div>`;
+          } else if (isDownloading) {
+            statusHtml = `<div class="status-pill downloading">Saving Thumbnail...</div>`;
+          } else if (isSub) {
+            statusHtml = `<div class="status-pill">Subscribed &bull; Streams Online</div>`;
+          } else {
+            statusHtml = `<div class="status-pill">Online Stream Only (No Video Download)</div>`;
+          }
+        } else {
+          if (isReady) {
+            statusHtml = `<div class="status-pill ready">Offline Ready in My Library</div>`;
+          } else if (isDownloading) {
+            statusHtml = `<div class="status-pill downloading">Downloading to My Library...</div>`;
+          } else if (isFailed) {
+            statusHtml = `<div class="status-pill failed">Download Failed &bull; Retry</div>`;
+          } else {
+            statusHtml = `<div class="status-pill">Not Downloaded Yet</div>`;
+          }
+        }
+
+        const videoListHtml = (item.type === "video" && Array.isArray(item.videos) && item.videos.length)
+          ? `<div class="playlist-scroll">${item.videos.map((v, idx) => `
+              <div class="playlist-row" data-action="play-video" data-id="${escapeHtml(item.id)}" data-video-id="${escapeHtml(v.youtubeId || v.id || "")}">
+                <span>${idx + 1}. ${escapeHtml(v.title || "Lesson")}</span>
+                <span style="color:var(--muted);font-size:0.75rem;">${escapeHtml(v.duration || "")}</span>
+              </div>
+            `).join("")}</div>`
+          : "";
+
+        let actionHtml = "";
+        if (item.type === "video") {
+          actionHtml = isSub
+            ? `<button class="btn-action sub" type="button" data-action="stream" data-id="${escapeHtml(item.id)}">Play Online</button>`
+            : `<button class="btn-action sub" type="button" data-action="download" data-id="${escapeHtml(item.id)}">Subscribe &amp; Save Thumb • ${escapeHtml(item.price)}</button>`;
+        } else if (isReady) {
+          actionHtml = `<button class="btn-action saved" type="button" data-action="open-local" data-id="${escapeHtml(item.id)}">Open Offline</button>`;
+        } else if (isDownloading) {
+          actionHtml = `<button class="btn-action primary" type="button" disabled>Downloading...</button>`;
+        } else if (isFailed) {
+          actionHtml = `<button class="btn-action danger" type="button" data-action="download" data-id="${escapeHtml(item.id)}">Retry Download • ${escapeHtml(item.price)}</button>`;
+        } else {
+          actionHtml = `<button class="btn-action primary" type="button" data-action="download" data-id="${escapeHtml(item.id)}">Download to Library • ${escapeHtml(item.price)}</button>`;
+        }
+
+        return `
+          <article class="item-row">
+            <div class="cover-box">${coverContent}</div>
+            <div>
+              <h3 class="item-title serif">${escapeHtml(item.title)}</h3>
+              <div class="item-author">${escapeHtml(item.author)}</div>
+              <div class="meta-line">${escapeHtml(item.meta)}</div>
+              ${statusHtml}
+              ${videoListHtml}
+              <div class="action-row">${actionHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("itemsList").addEventListener("click", (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const { action, id, videoId = "" } = target.dataset;
+      if (action === "download") triggerDownloadToLibrary(id);
+      else if (action === "open-local") openLocalItem(id);
+      else if (action === "stream") openVideoStream(id, "");
+      else if (action === "play-video") openVideoStream(id, videoId);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        render();
+        document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    // Request current local library state on load when inside Swadhyay app
+    if (hasNativeBridge()) {
+      postBridge({ type: "REQUEST_LIBRARY_SYNC", userEmail: getUserEmailKey() });
+    }
+
+    render();
+    loadCatalogFromJson();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Swadhyay — Online Catalog & Store</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0c10;
+      --surface-hover: #11131a;
+      --ink: #f6f2e9;
+      --muted: #98a0ad;
+      --gold: #d4953a;
+      --gold-soft: rgba(212, 149, 58, 0.14);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.3);
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --max-w: 840px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ghost-link {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .ghost-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px 18px 96px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 14px 0 32px;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .wordmark {
+      margin: 0 0 22px;
+      font-size: clamp(3rem, 9vw, 4.6rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+    }
+
+    .install-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .install-pill:hover {
+      background: rgba(212, 149, 58, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .install-pill.hidden {
+      display: none;
+    }
+
+    /* Search */
+    .search-block {
+      margin: 12px 0 32px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      padding: 8px 2px 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    /* Catalog Header */
+    .archive-head {
+      margin-bottom: 18px;
+    }
+
+    .archive-title {
+      margin: 2px 0 8px;
+      font-size: clamp(2.4rem, 6vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+
+    .counts-row {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Horizontal Scrolling Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .tab-btn span {
+      margin-left: 5px;
+      font-size: 0.74rem;
+      color: #6e7684;
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tab-btn.active span {
+      color: var(--gold);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -13px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* Catalog Item Cards */
+    .item-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .item-row:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .cover-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(155deg, #161922 0%, #0d0f14 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .cover-box.video-cover {
+      aspect-ratio: 16 / 10;
+      padding: 0;
+    }
+
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+
+    .cover-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .cover-author {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .item-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .item-title {
+      margin: 0 0 4px;
+      font-size: 1.42rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .item-author {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .meta-line {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8b94a3;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-action {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-action.primary {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .btn-action.saved {
+      border-color: var(--accent-green);
+      color: #86efac;
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    .btn-action.sub {
+      border-color: var(--accent-amber);
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #0d0f14;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      background: #000000;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: #12151d;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: none;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      .item-row {
+        grid-template-columns: 104px 1fr;
+        gap: 14px;
+        padding: 14px;
+      }
+      .item-title {
+        font-size: 1.24rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <span class="brand-dot"></span>
+      <span>Swadhyay</span>
+      <span style="color: var(--muted); font-weight: 400;">Store</span>
+    </div>
+    <div class="top-actions">
+      <span id="userPill" class="user-pill">Guest</span>
+      <button class="ghost-link" id="authBtn" type="button">Log In</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Read At Your Own Pace</div>
+      <h1 class="wordmark serif">Swadhyay</h1>
+      <button class="install-pill" id="installAppBtn" type="button">
+        <span>&#8681;</span>
+        <span id="installAppLabel">Install App</span>
+      </button>
+    </section>
+
+    <section class="search-block">
+      <div class="eyebrow" style="margin-bottom: 4px;">Find A Volume</div>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Search title or author..."
+        aria-label="Search title or author"
+      />
+    </section>
+
+    <section class="archive-head">
+      <div class="eyebrow">Editions</div>
+      <h2 class="archive-title serif">Store.</h2>
+      <div class="counts-row" id="countsSummary">LOADING CATALOG...</div>
+    </section>
+
+    <nav class="tabs" aria-label="Content categories">
+      <button class="tab-btn active" data-tab="all" type="button">All <span id="cntAll">0</span></button>
+      <button class="tab-btn" data-tab="ebook" type="button">E-Books (EPUB 3) <span id="cntEbook">0</span></button>
+      <button class="tab-btn" data-tab="audiobook" type="button">Audiobooks (MP3) <span id="cntAudio">0</span></button>
+      <button class="tab-btn" data-tab="video" type="button">Video Courses <span id="cntVideo">0</span></button>
+    </nav>
+
+    <section id="itemsList" class="item-list"></section>
+  </main>
+
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="serif" id="authTitle" style="margin: 0 0 14px; font-size: 1.7rem; font-weight: 600;">Log In</h3>
+      <form id="authForm">
+        <div class="field" id="nameField" style="display: none;">
+          <label for="authName">Full Name</label>
+          <input id="authName" type="text" placeholder="Rahul Mewada" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" required placeholder="rahul@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <div class="action-row" style="justify-content: flex-end; margin-top: 16px;">
+          <button class="btn-action" type="button" id="closeAuthBtn">Cancel</button>
+          <button class="btn-action primary" type="submit" id="authSubmitBtn">Log In</button>
+        </div>
+      </form>
+      <div class="action-row" style="margin-top: 14px;">
+        <button class="ghost-link" type="button" id="toggleAuthBtn">Create Account (Sign Up)</button>
+        <button class="ghost-link" type="button" id="logoutBtn" style="display: none;">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CATALOG_URL = "catalog.json";
+    const DEEP_LINK_SCHEME = "swadhyay://";
+    // Optional: set your direct Android APK download URL (e.g. GitHub Releases link)
+    const ANDROID_APK_URL = "";
+
+    const FALLBACK_ITEMS = [
+      {
+        id: "solid-state-ch1",
+        type: "ebook",
+        tag: "EPUB 3",
+        title: "Solid State Chemistry - Ch 1: Crystal Structures",
+        author: "Rahul Mewada",
+        meta: "EPUB 3 • Local Library",
+        price: "₹299",
+        thumbnailUrl: "",
+        packageUrl: "solid-state-chemistry-ch1-crystal-structures.epub"
+      },
+      {
+        id: "chemconnect-calcination-roasting",
+        type: "video",
+        tag: "VIDEO COURSE",
+        title: "Calcination, Roasting and Smelting",
+        author: "ChemConnect by Rahul (Rahul Mewada)",
+        meta: "10:52 • SUBSCRIPTION • STREAM ONLY • NOT IN LOCAL LIBRARY",
+        price: "₹199",
+        thumbnailUrl: "IMG_0743.PNG",
+        playlistId: "",
+        streamUrl: "https://www.youtube.com/@rahul_theprofessor",
+        videos: []
+      }
+    ];
+
+    let CATALOG_ITEMS = [...FALLBACK_ITEMS];
+    let catalogSource = "loading";
+
+    const STORE = {
+      users: "swadhyay_users_v1",
+      session: "swadhyay_session_v1",
+      localLib: "swadhyay_local_library_v1",
+      videoSubs: "swadhyay_video_subs_v1",
+      nativeAck: "swadhyay_native_ack_v1"
+    };
+
+    let currentTab = "all";
+    let searchQuery = "";
+    let signupMode = false;
+    let deferredInstall = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function readJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch (_) { return fallback; }
+    }
+
+    function writeJson(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function getUser() {
+      const email = localStorage.getItem(STORE.session);
+      if (!email) return null;
+      return readJson(STORE.users, {})[email] || null;
+    }
+
+    function hasNativeBridge() {
+      return Boolean(
+        window.AndroidReaderBridge?.onStoreEvent ||
+        window.webkit?.messageHandlers?.epubBridge
+      );
+    }
+
+    function postBridge(payload) {
+      let sent = false;
+      if (window.AndroidReaderBridge?.onStoreEvent) {
+        window.AndroidReaderBridge.onStoreEvent(JSON.stringify(payload));
+        sent = true;
+      }
+      if (window.webkit?.messageHandlers?.epubBridge) {
+        window.webkit.messageHandlers.epubBridge.postMessage(payload);
+        sent = true;
+      }
+      return sent;
+    }
+
+    // Hide install button if already inside the Swadhyay native WebView
+    if (hasNativeBridge()) {
+      document.getElementById("installAppBtn").classList.add("hidden");
+    }
+
+    // App -> Web receiver callback
+    window.SwadhyayStore = {
+      onStoreAck(rawPayload) {
+        const ack = typeof rawPayload === "string" ? JSON.parse(rawPayload) : (rawPayload || {});
+        const user = getUser();
+        const email = ack.userEmail || user?.email || "guest";
+        const allAcks = readJson(STORE.nativeAck, {});
+        allAcks[email] = allAcks[email] || {};
+
+        if (ack.type === "SAVE_TO_LOCAL_LIBRARY_ACK" && ack.itemId) {
+          allAcks[email][ack.itemId] = {
+            status: ack.status || "error",
+            localPath: ack.localPath || "",
+            reason: ack.reason || "",
+            updatedAt: Date.now()
+          };
+          writeJson(STORE.nativeAck, allAcks);
+
+          if (ack.status === "ready" || ack.status === "saved") {
+            const lib = readJson(STORE.localLib, {});
+            const list = lib[email] || [];
+            const existing = list.find((x) => x.id === ack.itemId);
+            if (existing) {
+              existing.localPath = ack.localPath || existing.localPath || "";
+              existing.verifiedLocal = Boolean(ack.localPath);
+            }
+            lib[email] = list;
+            writeJson(STORE.localLib, lib);
+            showToast("Saved to app Local Library.");
+          } else {
+            showToast(`Library save failed: ${ack.reason || "check storage"}`);
+          }
+          render();
+        }
+      }
+    };
+
+    function resolveUrl(baseUrl, target) {
+      if (!target) return "";
+      try { return new URL(target, baseUrl).href; }
+      catch (_) { return target; }
+    }
+
+    function normalizeCatalogItem(raw, sourceUrl) {
+      const type = raw.type === "audiobook" || raw.type === "video" ? raw.type : "ebook";
+      const id = String(raw.id || raw.title || Math.random().toString(36).slice(2, 8));
+      const title = raw.title || "Untitled";
+      const author = raw.author || "Rahul Mewada";
+      const thumbnailUrl = resolveUrl(sourceUrl, raw.thumbnailUrl || raw.thumbnail || raw.coverUrl || "");
+      const packageUrl = resolveUrl(sourceUrl, raw.downloadUrl || raw.packageUrl || raw.fileUrl || "");
+      const playlistId = raw.playlistId || "";
+      const videos = Array.isArray(raw.videos) ? raw.videos : [];
+      const streamUrl = raw.streamUrl || (playlistId ? `https://www.youtube.com/playlist?list=${playlistId}` : "");
+      const tag = raw.tag || (type === "ebook" ? "EPUB 3" : type === "audiobook" ? "MP3 AUDIO" : "VIDEO COURSE");
+      const meta = raw.meta || (
+        type === "video"
+          ? `SUBSCRIPTION • ${playlistId ? "YOUTUBE PLAYLIST" : "STREAM ONLY"} • NOT IN LOCAL LIBRARY`
+          : `${tag} • ${raw.size || "LOCAL"} • Local Library`
+      );
+
+      return {
+        id, type, tag, title, author, meta,
+        price: raw.price || (type === "video" ? "₹199" : "₹299"),
+        thumbnailUrl, packageUrl, streamUrl, playlistId, videos
+      };
+    }
+
+    async function loadCatalogFromJson() {
+      const sourceUrl = resolveUrl(window.location.href, CATALOG_URL);
+      try {
+        const res = await fetch(sourceUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.items || data.courses || []);
+        if (!list.length) throw new Error("Empty catalog list");
+        CATALOG_ITEMS = list.map((entry) => normalizeCatalogItem(entry, sourceUrl));
+        catalogSource = "catalog.json";
+        render();
+      } catch (err) {
+        console.warn("catalog.json fallback active:", err);
+        CATALOG_ITEMS = FALLBACK_ITEMS.map((entry) => normalizeCatalogItem(entry, window.location.href));
+        catalogSource = "fallback";
+        render();
+        showToast("Using fallback catalog (check catalog.json syntax).");
+      }
+    }
+
+    function openAuth(isSignup = false) {
+      signupMode = isSignup;
+      document.getElementById("authTitle").textContent = isSignup ? "Sign Up" : "Log In";
+      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Log In";
+      document.getElementById("nameField").style.display = isSignup ? "block" : "none";
+      document.getElementById("toggleAuthBtn").textContent = isSignup ? "Already have an account? Log In" : "Create Account (Sign Up)";
+      document.getElementById("logoutBtn").style.display = getUser() ? "inline-block" : "none";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    document.getElementById("authBtn").addEventListener("click", () => openAuth(false));
+    document.getElementById("closeAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.remove("open"));
+    document.getElementById("toggleAuthBtn").addEventListener("click", () => openAuth(!signupMode));
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value;
+      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+      const users = readJson(STORE.users, {});
+
+      if (signupMode) {
+        if (users[email]) return showToast("Account already exists. Please Log In.");
+        users[email] = { name, email, pass };
+        writeJson(STORE.users, users);
+        localStorage.setItem(STORE.session, email);
+        showToast("Account created & logged in.");
+      } else {
+        const u = users[email];
+        if (!u || u.pass !== pass) return showToast("Invalid email or password.");
+        localStorage.setItem(STORE.session, email);
+        showToast(`Welcome, ${u.name}`);
+      }
+
+      document.getElementById("authModal").classList.remove("open");
+      postBridge({ type: "AUTH_CHANGED", email });
+      render();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORE.session);
+      document.getElementById("authModal").classList.remove("open");
+      postBridge({ type: "AUTH_CHANGED", email: null });
+      showToast("Logged out.");
+      render();
+    });
+
+    function openDeepLink(path, params) {
+      const query = new URLSearchParams(params).toString();
+      window.location.href = `${DEEP_LINK_SCHEME}${path}?${query}`;
+    }
+
+    function handleItemAction(itemId) {
+      const user = getUser();
+      if (!user) {
+        showToast("Please Log In first.");
+        openAuth(false);
+        return;
+      }
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+
+      if (item.type === "video") {
+        const subs = readJson(STORE.videoSubs, {});
+        const map = subs[user.email] || {};
+        map[item.id] = {
+          courseId: item.id, title: item.title, author: item.author,
+          thumbnailUrl: item.thumbnailUrl, playlistId: item.playlistId,
+          streamUrl: item.streamUrl, videos: item.videos
+        };
+        subs[user.email] = map;
+        writeJson(STORE.videoSubs, subs);
+
+        const sent = postBridge({
+          type: "VIDEO_SUBSCRIBED",
+          userEmail: user.email,
+          courseId: item.id, title: item.title, author: item.author,
+          thumbnailUrl: item.thumbnailUrl, playlistId: item.playlistId,
+          streamUrl: item.streamUrl, videos: item.videos,
+          storeInLocalLibrary: false
+        });
+        if (!sent) openDeepLink("subscribe", { id: item.id, type: "video" });
+        showToast("Video course subscribed (stream only).");
+      } else {
+        const lib = readJson(STORE.localLib, {});
+        const list = lib[user.email] || [];
+        if (!list.some((x) => x.id === item.id)) {
+          list.push({
+            id: item.id, type: item.type, title: item.title,
+            author: item.author, thumbnailUrl: item.thumbnailUrl,
+            packageUrl: item.packageUrl, verifiedLocal: false
+          });
+          lib[user.email] = list;
+          writeJson(STORE.localLib, lib);
+        }
+
+        const sent = postBridge({
+          type: "SAVE_TO_LOCAL_LIBRARY",
+          userEmail: user.email,
+          item: {
+            id: item.id, type: item.type, title: item.title,
+            author: item.author, thumbnailUrl: item.thumbnailUrl,
+            packageUrl: item.packageUrl
+          }
+        });
+        if (!sent) openDeepLink("save", { id: item.id, type: item.type });
+        showToast(sent ? "Saving to app Local Library..." : "Opening Swadhyay app...");
+      }
+      render();
+    }
+
+    function openVideoStream(itemId) {
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+      const sent = postBridge({
+        type: "OPEN_VIDEO_STREAM",
+        id: item.id, title: item.title, thumbnailUrl: item.thumbnailUrl,
+        playlistId: item.playlistId, streamUrl: item.streamUrl, videos: item.videos
+      });
+      if (!sent) {
+        if (item.streamUrl) window.open(item.streamUrl, "_blank", "noopener");
+        else openDeepLink("stream", { id: item.id });
+      }
+      showToast(`Streaming ${item.title}...`);
+    }
+
+    function openLocalItem(itemId) {
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+      const user = getUser();
+      const ack = user ? readJson(STORE.nativeAck, {})[user.email]?.[item.id] : null;
+      const sent = postBridge({
+        type: "OPEN_LOCAL_ITEM",
+        id: item.id, typeName: item.type, title: item.title,
+        thumbnailUrl: item.thumbnailUrl, packageUrl: item.packageUrl,
+        localPath: ack?.localPath || ""
+      });
+      if (!sent) openDeepLink("library", { id: item.id });
+      showToast("Opening from Local Library...");
+    }
+
+    // Android / PWA Direct Install handling
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+      document.getElementById("installAppLabel").textContent = "Install Swadhyay App";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstall = null;
+      document.getElementById("installAppBtn").classList.add("hidden");
+      showToast("Swadhyay installed!");
+    });
+
+    document.getElementById("installAppBtn").addEventListener("click", async () => {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        const choice = await deferredInstall.userChoice;
+        deferredInstall = null;
+        showToast(choice.outcome === "accepted" ? "Installing Swadhyay..." : "Install dismissed.");
+      } else if (ANDROID_APK_URL) {
+        window.location.href = ANDROID_APK_URL;
+        showToast("Downloading Swadhyay Android APK...");
+      } else {
+        postBridge({ type: "REQUEST_APP_INSTALL" });
+        const isAndroid = /android/i.test(navigator.userAgent);
+        showToast(
+          isAndroid
+            ? "Tap Chrome menu (⋮) → Install app / Add to Home screen."
+            : "Use browser menu → Add to Home Screen."
+        );
+      }
+    });
+
+    function render() {
+      const user = getUser();
+      const allLocal = readJson(STORE.localLib, {});
+      const allSubs = readJson(STORE.videoSubs, {});
+      const allAcks = readJson(STORE.nativeAck, {});
+      const localList = user ? (allLocal[user.email] || []) : [];
+      const userSubs = user ? (allSubs[user.email] || {}) : {};
+      const userAcks = user ? (allAcks[user.email] || {}) : {};
+      const subIds = new Set(Array.isArray(userSubs) ? userSubs : Object.keys(userSubs));
+      const localIds = new Set(localList.map((x) => x.id));
+
+      document.getElementById("userPill").textContent = user ? user.name : "Guest";
+      document.getElementById("authBtn").textContent = user ? "Account" : "Log In";
+
+      const epubCount = CATALOG_ITEMS.filter((i) => i.type === "ebook").length;
+      const audioCount = CATALOG_ITEMS.filter((i) => i.type === "audiobook").length;
+      const videoCount = CATALOG_ITEMS.filter((i) => i.type === "video").length;
+
+      document.getElementById("cntAll").textContent = CATALOG_ITEMS.length;
+      document.getElementById("cntEbook").textContent = epubCount;
+      document.getElementById("cntAudio").textContent = audioCount;
+      document.getElementById("cntVideo").textContent = videoCount;
+      document.getElementById("countsSummary").textContent =
+        `${epubCount} EPUB • ${audioCount} AUDIO • ${videoCount} VIDEO • ${catalogSource.toUpperCase()}`;
+
+      const filtered = CATALOG_ITEMS.filter((item) => {
+        const tabOk = currentTab === "all" || item.type === currentTab;
+        const q = searchQuery.trim().toLowerCase();
+        const searchOk = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
+        return tabOk && searchOk;
+      });
+
+      const listEl = document.getElementById("itemsList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div class="item-body"><h3 class="item-title serif">No matching items</h3><p class="item-author">Try another search or tab.</p></div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const ack = userAcks[item.id];
+        const isVerifiedLocal = ack?.status === "ready" || ack?.status === "saved";
+        const isFailedLocal = ack?.status === "failed" || ack?.status === "error";
+        const isLocal = localIds.has(item.id) && (!hasNativeBridge() || isVerifiedLocal || !ack);
+        const isSub = subIds.has(item.id);
+        const isVideo = item.type === "video";
+
+        const coverContent = item.thumbnailUrl
+          ? `<img src="${escapeHtml(item.thumbnailUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+          : `<span class="cover-tag">${escapeHtml(item.tag)}</span><span class="cover-title">${escapeHtml(item.title)}</span><span class="cover-author">${escapeHtml(item.author)}</span>`;
+
+        let actionHtml = "";
+        if (isVideo) {
+          actionHtml = isSub
+            ? `<button class="btn-action sub" type="button" data-action="stream" data-id="${escapeHtml(item.id)}">Watch Stream</button>`
+            : `<button class="btn-action sub" type="button" data-action="buy" data-id="${escapeHtml(item.id)}">Subscribe • ${escapeHtml(item.price)}</button>`;
+        } else if (isVerifiedLocal || (!hasNativeBridge() && isLocal)) {
+          actionHtml = `<button class="btn-action saved" type="button" data-action="open-local" data-id="${escapeHtml(item.id)}">Open Local</button>`;
+        } else if (isFailedLocal) {
+          actionHtml = `<button class="btn-action primary" type="button" data-action="buy" data-id="${escapeHtml(item.id)}">Retry • ${escapeHtml(item.price)}</button>`;
+        } else {
+          actionHtml = `<button class="btn-action primary" type="button" data-action="buy" data-id="${escapeHtml(item.id)}">Buy • ${escapeHtml(item.price)}</button>`;
+        }
+
+        return `
+          <article class="item-row">
+            <div class="cover-box ${isVideo && item.thumbnailUrl ? "video-cover" : ""}">${coverContent}</div>
+            <div class="item-body">
+              <h3 class="item-title serif">${escapeHtml(item.title)}</h3>
+              <div class="item-author">${escapeHtml(item.author)}</div>
+              <div class="meta-line">${escapeHtml(item.meta)}</div>
+              <div class="action-row">${actionHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("itemsList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const { action, id } = btn.dataset;
+      if (action === "buy") handleItemAction(id);
+      else if (action === "open-local") openLocalItem(id);
+      else if (action === "stream") openVideoStream(id);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        currentTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    render();
+    loadCatalogFromJson();
+  </script>
+</body>
+</html>

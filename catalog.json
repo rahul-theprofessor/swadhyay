@@ -26,9 +26,9 @@
   "type": "audiobook",
   "title": "Applied Chemistry: Quick Audio Revision",
   "author": "Rahul Mewada",
-  "coverUrl": "https://drive.google.com/uc?export=download&id=1ObPJpb39o5DKVubpHS2tZo78JWbI32NJ",
-  "packageUrl": "https://drive.google.com/drive/folders/1xvrj24gXxUBEIsq-vX9DV3LfN6WTnF34",
-  "manifestUrl": "https://drive.google.com/uc?export=download&id=1mDx6ptrfu-Y1C47HmqpoH13SR3HsOL35",
+  "coverUrl": "",
+  "packageUrl": "swadhyay-sample.m4b",
+  "manifestUrl": "",
   "price": 0,
   "chaptersCount": 3
 },

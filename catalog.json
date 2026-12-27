@@ -22,48 +22,39 @@
     "playlistId": "PLS28650sBHkU",
     "streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
     "videos": [
-      {
-        "id": "calcination-roasting-1",
-        "title": "Calcination, Roasting and Smelting",
-        "duration": "10:52",
-        "youtubeId": "0REYKE0s8no"
-      },
-      {
-        "id": "khanij-ayask-dhatukarm-1",
-        "title": "Khanij, ayask aur Dhatukarm",
-        "duration": "17:24",
-        "youtubeId": "JfAerKoiKeQ"
-      },
-      {
-        "id": "units-of-hardness-1",
-        "title": "Units of hardness",
-        "duration": "20:58",
-        "youtubeId": "cd-3kc7LOQ4"
-      },
-      {
-        "id": "boiler-problems-1",
-        "title": "Problems in boiler caused by hard water",
-        "duration": "11:54",
-        "youtubeId": "D_vMeSCulmE"
-      },
-      {
-        "id": "hardness-of-water-1",
-        "title": "Hardness of Water",
-        "duration": "10:25",
-        "youtubeId": "ZNy5gilBWWg"
-      },
-      {
-        "id": "source-of-water-1",
-        "title": "Sources of Water",
-        "duration": "27:33",
-        "youtubeId": "5qCnevPkIb4"
-      },
-      {
-        "id": "parts-per-million-1",
-        "title": "Parts per million",
-        "duration": "10:26",
-        "youtubeId": "4tueLaXZNSs"
-      }
+  {"id": 1, "title": "chemistry experiment", "duration": 31, "youtubeid": "jWFGtE2eo6U"},
+  {"id": 2, "title": "Calcination, Roasting and Smelting", "duration": 652, "youtubeid": "0REYKE0s8no"},
+  {"id": 3, "title": "Khanij, ayask aur Dhatukarm ", "duration": 1044, "youtubeid": "JfAerKoiKeQ"},
+  {"id": 4, "title": "Units of hardness", "duration": 1258, "youtubeid": "cd-3kc7LOQ4"},
+  {"id": 5, "title": "Problems in boiler caused by the use of hard water", "duration": 714, "youtubeid": "D_vMeSCulmE"},
+  {"id": 6, "title": "motivation", "duration": 16, "youtubeid": "KwqKZNm-_z0"},
+  {"id": 7, "title": "Hardness of water", "duration": 625, "youtubeid": "ZNy5gilBWWg"},
+  {"id": 8, "title": "Water\\source of water", "duration": 1653, "youtubeid": "5qCnevPkIb4"},
+  {"id": 9, "title": "Parts per million", "duration": 626, "youtubeid": "4tueLaXZNSs"},
+  {"id": 10, "title": "Mole fraction", "duration": 1018, "youtubeid": "ISydBCl1nrk"},
+  {"id": 11, "title": "Molality", "duration": 779, "youtubeid": "mwih3if0I6Y"},
+  {"id": 12, "title": "Molarity", "duration": 1192, "youtubeid": "YbvrU9E1Q4Y"},
+  {"id": 13, "title": "Percentage composition of solutions", "duration": 1171, "youtubeid": "qOVudhjc8xQ"},
+  {"id": 14, "title": "Solutions", "duration": 1848, "youtubeid": "gn0La5pfhYg"},
+  {"id": 15, "title": "metallic bonding", "duration": 561, "youtubeid": "iCp2Pif0DRA"},
+  {"id": 16, "title": "Hydrogen bonding", "duration": 808, "youtubeid": "_TiwdIJ9wRs"},
+  {"id": 17, "title": "Coordinate bonding", "duration": 267, "youtubeid": "QJ7f3QGpopg"},
+  {"id": 18, "title": "Covalent bonding", "duration": 596, "youtubeid": "NIxaDFoAjDs"},
+  {"id": 19, "title": "Electronic distribution in orbitals", "duration": 1705, "youtubeid": "AsOHi1BeHis"},
+  {"id": 20, "title": "Model question 6", "duration": 580, "youtubeid": "bplT5_HJOeA"},
+  {"id": 21, "title": "Quantum numbers", "duration": 1584, "youtubeid": "xD5nJD-JbXo"},
+  {"id": 22, "title": "Concept of orbitals", "duration": 1043, "youtubeid": "C1Fdwq8_xWs"},
+  {"id": 23, "title": "Heisenberg’s uncertainty principle", "duration": 524, "youtubeid": "R39NJD3sRSY"},
+  {"id": 24, "title": "Bohr bury scheme", "duration": 999, "youtubeid": "SWZIIrcDLSo"},
+  {"id": 25, "title": "Atomic models", "duration": 854, "youtubeid": "icWgvdhF8yI"},
+  {"id": 26, "title": "discovery of subatomic particals", "duration": 685, "youtubeid": "6mdHegM5Umg"},
+  {"id": 27, "title": "introduction to chemistry", "duration": 874, "youtubeid": "J8dbNWnSXPI"},
+  {"id": 28, "title": "Ionic bonding", "duration": 2231, "youtubeid": "FG1HeHCqIzE"},
+  {"id": 29, "title": "EDTA Method", "duration": 2830, "youtubeid": "Gz0yKAEA4g4"},
+  {"id": 30, "title": "Coordination chemistry lecture 2", "duration": 483, "youtubeid": "qQKvMnidiiE"},
+  {"id": 31, "title": "Coordination chemistry syllabus", "duration": 562, "youtubeid": "gR-nUR7HUYo"},
+  {"id": 32, "title": "engineering chemistry_fuel_caloryfic value", "duration": 599, "youtubeid": "MkmWrnxcLU0"},
+  {"id": 33, "title": "fuel, lecture-1", "duration": 188, "youtubeid": "hYzttQ1Xi1U"}
     ]
   }
 ]

@@ -23,9 +23,24 @@
     "streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
     "videos": 
 [
-  {"id": 1, "title": "chemistry experiment", "duration": "00:31", "youtubeid": "jWFGtE2eo6U"},
-  {"id": 2, "title": "Calcination, Roasting and Smelting", "duration": "10:52", "youtubeid": "0REYKE0s8no"},
-  {"id": 3, "title": "Khanij, ayask aur Dhatukarm ", "duration": "17:24", "youtubeid": "JfAerKoiKeQ"},
+  {
+    "id": 1, 
+    "title": "chemistry experiment", 
+    "duration": "00:31", 
+    "youtubeid": "jWFGtE2eo6U"
+  },
+  {
+    "id": 2, 
+    "title": "Calcination, Roasting and Smelting", 
+    "duration": "10:52", 
+    "youtubeid": "0REYKE0s8no"
+  },
+  {
+    "id": 3, 
+    "title": "Khanij, ayask aur Dhatukarm ", 
+    "duration": "17:24", 
+    "youtubeid": "JfAerKoiKeQ"
+  },
   {"id": 4, "title": "Units of hardness", "duration": "20:58", "youtubeid": "cd-3kc7LOQ4"},
   {"id": 5, "title": "Problems in boiler caused by the use of hard water", "duration": "11:54", "youtubeid": "D_vMeSCulmE"},
   {"id": 6, "title": "motivation", "duration": "00:16", "youtubeid": "KwqKZNm-_z0"},

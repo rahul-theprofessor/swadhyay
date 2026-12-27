@@ -11,6 +11,16 @@
     "packageUrl": "solid-state-chemistry-ch1-crystal-structures.epub"
   },
   {
+    "id": "sample-book",
+    "type": "EPUB 3",
+    "title": "sample book",
+    "author": "gemini",
+    "meta": "EPUB 3 ,local library",
+    "price": "free",
+    "thumbnail": "",
+    "packageUrl": "sample_multimedia.epub",
+  }
+  {
     "id": "chemconnect-playlist-main",
     "type": "video",
     "tag": "VIDEO PLAYLIST",

@@ -12,12 +12,13 @@
   },
   {
     "id": "sample-book",
-    "type": "EPUB 3",
+    "type": "ebbok",
+    "tag": "EPUB 3",
     "title": "sample book",
     "author": "gemini",
-    "meta": "EPUB 3 ,local library",
-    "price": "free",
-    "thumbnail": "",
+    "meta": "EPUB 3 - local library",
+    "price": "₹100",
+    "thumbnailUrl": "",
     "packageUrl": "sample_multimedia.epub"
   },
   {
@@ -33,139 +34,39 @@
     "streamUrl": "https://www.youtube.com/playlist?list=PLS28650sBHkU",
     "videos": 
 [
-  {
-    "id": "1", 
-    "title": "chemistry experiment", 
-    "duration": "00:31", 
-    "youtubeid": "jWFGtE2eo6U"
-  },
-  {
-    "id": "2", 
-    "title": "Calcination, Roasting and Smelting", 
-    "duration": "10:52", 
-    "youtubeid": "0REYKE0s8no"
-  },
-  {
-    "id": "3", 
-    "title": "Khanij, ayask aur Dhatukarm ", 
-    "duration": "17:24", 
-    "youtubeid": "JfAerKoiKeQ"
-  },
-  {
-    "id": "4", 
-    "title": "Units of hardness", 
-    "duration": "20:58", 
-    "youtubeid": "cd-3kc7LOQ4"
-  },
-  {
-    "id": "5", 
-    "title": "Problems in boiler caused by the use of hard water", 
-    "duration": "11:54", 
-    "youtubeid": "D_vMeSCulmE"
-  },
-  {
-    "id": "6", 
-    "title": "motivation", 
-    "duration": "00:16", 
-    "youtubeid": "KwqKZNm-_z0"
-  },
-  {
-    "id": "7", 
-    "title": "Hardness of water", 
-    "duration": "10:25", 
-    "youtubeid": "ZNy5gilBWWg"
-  },
-  {
-    "id": "8", 
-    "title": "Water\\source of water", 
-    "duration": "27:33", 
-    "youtubeid": "5qCnevPkIb4"
-  },
-  {
-    "id": "9", 
-    "title": "Parts per million", 
-    "duration": "10:26", 
-    "youtubeid": "4tueLaXZNSs"
-  },
-  {
-    "id": "10", 
-    "title": "Mole fraction", 
-    "duration": "16:58", 
-    "youtubeid": "ISydBCl1nrk"
-  },
-  {
-    "id": "11", 
-    "title": "Molality", 
-    "duration": "12:59", 
-    "youtubeid": "mwih3if0I6Y"
-  },
-  {
-    "id": "12", 
-    "title": "Molarity", 
-    "duration": "19:52", 
-    "youtubeid": "YbvrU9E1Q4Y"
-  },
-  {
-    "id": "13", 
-    "title": "Percentage composition of solutions", 
-    "duration": "19:31", 
-    "youtubeid": "qOVudhjc8xQ"
-  },
-  {
-    "id": "14", 
-    "title": "Solutions", 
-    "duration": "30:48", 
-    "youtubeid": "gn0La5pfhYg"
-  },
-  {
-    "id": "15", 
-    "title": "metallic bonding", 
-    "duration": "09:21", 
-    "youtubeid": "iCp2Pif0DRA"
-  },
-  {
-    "id": "16", 
-    "title": "Hydrogen bonding", 
-    "duration": "13:28", 
-    "youtubeid": "_TiwdIJ9wRs"
-  },
-  {
-    "id": "17", 
-    "title": "Coordinate bonding", 
-    "duration": "04:27", 
-    "youtubeid": "QJ7f3QGpopg"
-  },
-  {
-    "id": "18", 
-    "title": "Covalent bonding", 
-    "duration": "09:56", 
-    "youtubeid": "NIxaDFoAjDs"
-  },
-  {
-    "id": "19", 
-    "title": "Electronic distribution in orbitals", 
-    "duration": "28:25", 
-    "youtubeid": "AsOHi1BeHis"
-  },
-  {
-    "id": "20", 
-    "title": "Model question 6", 
-    "duration": "09:40", 
-    "youtubeid": "bplT5_HJOeA"
-  },
-  {"id": "21", "title": "Quantum numbers", "duration": "26:24", "youtubeid": "xD5nJD-JbXo"},
-  {"id": "22", "title": "Concept of orbitals", "duration": "17:23", "youtubeid": "C1Fdwq8_xWs"},
-  {"id": "23", "title": "Heisenberg’s uncertainty principle", "duration": "08:44", "youtubeid": "R39NJD3sRSY"},
-  {"id": "24", "title": "Bohr bury scheme", "duration": "16:39", "youtubeid": "SWZIIrcDLSo"},
-  {"id": "25", "title": "Atomic models", "duration": "14:14", "youtubeid": "icWgvdhF8yI"},
-  {"id": "26", "title": "discovery of subatomic particals", "duration": "11:25", "youtubeid": "6mdHegM5Umg"},
-  {"id": "27", "title": "introduction to chemistry", "duration": "14:34", "youtubeid": "J8dbNWnSXPI"},
-  {"id": "28", "title": "Ionic bonding", "duration": "37:11", "youtubeid": "FG1HeHCqIzE"},
-  {"id": "29", "title": "EDTA Method", "duration": "47:10", "youtubeid": "Gz0yKAEA4g4"},
-  {"id": "30", "title": "Coordination chemistry lecture 2", "duration": "08:03", "youtubeid": "qQKvMnidiiE"},
-  {"id": "31", "title": "Coordination chemistry syllabus", "duration": "09:22", "youtubeid": "gR-nUR7HUYo"},
-  {"id": "32", "title": "engineering chemistry_fuel_caloryfic value", "duration": "09:59", "youtubeid": "MkmWrnxcLU0"},
-  {"id": "33", "title": "fuel, lecture-1", "duration": "03:08", "youtubeid": "hYzttQ1Xi1U"}
+  {"id": "1", "title": "chemistry experiment", "duration": "00:31", "youtubeId": "jWFGtE2eo6U"},
+  {"id": "2", "title": "Calcination, Roasting and Smelting", "duration": "10:52", "youtubeId": "0REYKE0s8no"},
+  {"id": "3", "title": "Khanij, ayask aur Dhatukarm ", "duration": "17:24", "youtubeId": "JfAerKoiKeQ"},
+  {"id": "4", "title": "Units of hardness", "duration": "20:58", "youtubeId": "cd-3kc7LOQ4"},
+  {"id": "5", "title": "Problems in boiler caused by the use of hard water", "duration": "11:54", "youtubeId": "D_vMeSCulmE"},
+  {"id": "6", "title": "motivation", "duration": "00:16", "youtubeId": "KwqKZNm-_z0"},
+  {"id": "7", "title": "Hardness of water", "duration": "10:25", "youtubeId": "ZNy5gilBWWg"},
+  {"id": "8", "title": "source of water", "duration": "27:33", "youtubeId": "5qCnevPkIb4"},
+  {"id": "9", "title": "Parts per million", "duration": "10:26", "youtubeId": "4tueLaXZNSs"},
+  {"id": "10", "title": "Mole fraction", "duration": "16:58", "youtubeId": "ISydBCl1nrk"},
+  {"id": "11", "title": "Molality", "duration": "12:59", "youtubeId": "mwih3if0I6Y"},
+  {"id": "12", "title": "Molarity", "duration": "19:52", "youtubeId": "YbvrU9E1Q4Y"},
+  {"id": "13", "title": "Percentage composition of solutions", "duration": "19:31", "youtubeId": "qOVudhjc8xQ"},
+  {"id": "14", "title": "Solutions", "duration": "30:48", "youtubeId": "gn0La5pfhYg"},
+  {"id": "15", "title": "metallic bonding", "duration": "09:21", "youtubeId": "iCp2Pif0DRA"},
+  {"id": "16", "title": "Hydrogen bonding", "duration": "13:28", "youtubeId": "_TiwdIJ9wRs"},
+  {"id": "17", "title": "Coordinate bonding", "duration": "04:27", "youtubeId": "QJ7f3QGpopg"},
+  {"id": "18", "title": "Covalent bonding", "duration": "09:56", "youtubeId": "NIxaDFoAjDs"},
+  {"id": "19", "title": "Electronic distribution in orbitals", "duration": "28:25", "youtubeId": "AsOHi1BeHis"},
+  {"id": "20", "title": "Model question 6", "duration": "09:40", "youtubeId": "bplT5_HJOeA"},
+  {"id": "21", "title": "Quantum numbers", "duration": "26:24", "youtubeId": "xD5nJD-JbXo"},
+  {"id": "22", "title": "Concept of orbitals", "duration": "17:23", "youtubeId": "C1Fdwq8_xWs"},
+  {"id": "23", "title": "Heisenberg’s uncertainty principle", "duration": "08:44", "youtubeId": "R39NJD3sRSY"},
+  {"id": "24", "title": "Bohr bury scheme", "duration": "16:39", "youtubeId": "SWZIIrcDLSo"},
+  {"id": "25", "title": "Atomic models", "duration": "14:14", "youtubeId": "icWgvdhF8yI"},
+  {"id": "26", "title": "discovery of subatomic particals", "duration": "11:25", "youtubeId": "6mdHegM5Umg"},
+  {"id": "27", "title": "introduction to chemistry", "duration": "14:34", "youtubeId": "J8dbNWnSXPI"},
+  {"id": "28", "title": "Ionic bonding", "duration": "37:11", "youtubeId": "FG1HeHCqIzE"},
+  {"id": "29", "title": "EDTA Method", "duration": "47:10", "youtubeId": "Gz0yKAEA4g4"},
+  {"id": "30", "title": "Coordination chemistry lecture 2", "duration": "08:03", "youtubeId": "qQKvMnidiiE"},
+  {"id": "31", "title": "Coordination chemistry syllabus", "duration": "09:22", "youtubeId": "gR-nUR7HUYo"},
+  {"id": "32", "title": "engineering chemistry_fuel_caloryfic value", "duration": "09:59", "youtubeId": "MkmWrnxcLU0"},
+  {"id": "33", "title": "fuel, lecture-1", "duration": "03:08", "youtubeId": "hYzttQ1Xi1U"}
 ]
   }
 ]

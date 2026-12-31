@@ -589,12 +589,18 @@
     <section class="hero">
       <div class="eyebrow">Read At Your Own Pace</div>
       <h1 class="wordmark serif">Swadhyay</h1>
-      <button class="install-pill" id="installAppBtn" type="button">
+      <a
+        class="install-pill"
+        id="installAppBtn"
+        href="https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk"
+        download="swadhyay.apk"
+        style="text-decoration: none;"
+      >
         <span>&#8681;</span>
-        <span>Install App</span>
-      </button>
+        <span>Download APK</span>
+      </a>
       <div class="eyebrow" style="margin-top: 10px; opacity: 0.72; font-size: 10px; letter-spacing: 0.14em;">
-        Android APK &bull; v1.0.0 &bull; 12 MB &bull; Direct Download
+        Android APK &bull; v1.0.0 &bull; 11.2 MB &bull; Direct Install
       </div>
     </section>
 
@@ -658,7 +664,7 @@
   <script>
     const CATALOG_URL = "https://rahul-theprofessor.github.io/swadhyay/catalog.json";
     const DEEP_LINK_SCHEME = "swadhyay://";
-    const ANDROID_APK_URL = "https://swadhyay.ai.studio/";
+    const ANDROID_APK_URL = "https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk";
     let CATALOG_ITEMS = [];
     let catalogSource = "loading";
     const STORE = {
@@ -1051,34 +1057,19 @@
       deferredInstall = e;
     });
 
-    document.getElementById("installAppBtn").addEventListener("click", async () => {
+    document.getElementById("installAppBtn").addEventListener("click", (e) => {
       if (postBridge({ type: "REQUEST_APP_INSTALL" })) {
+        e.preventDefault();
         showToast("Opening Swadhyay installer...");
         return;
       }
       const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
       if (isIos) {
+        e.preventDefault();
         showToast("On iPhone/iPad: tap Share -> Add to Home Screen.");
         return;
       }
-      if (ANDROID_APK_URL) {
-        const link = document.createElement("a");
-        link.href = ANDROID_APK_URL;
-        link.download = "swadhyay.apk";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        showToast("Downloading swadhyay.apk (v1.0.0) — allow 'Install unknown apps' once to install.");
-        return;
-      }
-      if (deferredInstall) {
-        deferredInstall.prompt();
-        const choice = await deferredInstall.userChoice;
-        deferredInstall = null;
-        showToast(choice.outcome === "accepted" ? "Installing Swadhyay..." : "Install dismissed.");
-        return;
-      }
-      showToast("Use browser menu -> Install App / Add to Home Screen.");
+      showToast("Downloading swadhyay.apk (v1.0.0) — open it and allow 'Install unknown apps' once.");
     });
 
     function render() {

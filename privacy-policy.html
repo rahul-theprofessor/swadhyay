@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy Policy — Swadhyay</title>
+  <meta name="description" content="Privacy Policy for Swadhyay digital bookstore, Web App, and Android app." />
+  <meta name="theme-color" content="#070709" />
+  <link rel="icon" type="image/png" href="app/swadhyay-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="legal.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-link" href="./" aria-label="Back to Swadhyay Store">
+        <img class="brand-logo" src="app/swadhyay-logo.png" alt="Swadhyay" />
+        <span class="brand-name">Swadhyay</span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="ghost-link" href="./">Back to Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <div class="doc-eyebrow">Legal &amp; Trust</div>
+    <h1 class="doc-title serif">Privacy Policy</h1>
+    <p class="doc-meta">Effective Date: December 31, 2026 &nbsp;&middot;&nbsp; Last Updated: December 31, 2026 &nbsp;&middot;&nbsp; Publisher: Rahul Mewada</p>
+
+    <nav class="legal-nav" aria-label="Legal documents">
+      <a class="active" href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund-policy.html">Refund Policy</a>
+    </nav>
+
+    <article class="doc-card">
+      <p>
+        <strong>Swadhyay</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the platform&rdquo;), published by
+        <strong>Rahul Mewada</strong>, provides a digital bookstore, Web App, and Android application for reading
+        interactive EPUB books and PDFs, listening to audiobooks, and watching educational video courses. This
+        Privacy Policy explains what information we handle, why we handle it, and how it is protected.
+      </p>
+
+      <h2>1. Local-First Reading &amp; Device Storage</h2>
+      <p>
+        You can browse the catalog and open Swadhyay without creating an account. eBooks, PDFs, audiobooks,
+        reader preferences, bookmarks, and reading positions you open or import are stored
+        <strong>locally on your device</strong> (inside IndexedDB / app storage). We do not upload your personal
+        imported files to our servers.
+      </p>
+
+      <h2>2. Optional Account &amp; Cloud Sync</h2>
+      <p>
+        If you voluntarily sign in with Google (powered by Google Firebase Authentication and Cloud Firestore),
+        Swadhyay processes only the minimum data needed to sync your library state across your devices:
+      </p>
+      <ul>
+        <li>Basic profile information (user ID, email address, display name, and optional avatar URL)</li>
+        <li>Reading progress, bookmarks, and reader state</li>
+        <li>Subscribed video course metadata (course IDs, titles, and last-watched lesson)</li>
+      </ul>
+      <p>
+        Cloud-synced data is isolated to your authenticated account using Firestore Security Rules. We do not
+        sell, rent, or trade your personal data to third-party advertisers.
+      </p>
+
+      <h2>3. Payments &amp; Digital Purchases</h2>
+      <p>
+        When paid digital editions are enabled, online payments on our storefront are processed securely through
+        third-party payment gateways (such as Razorpay or other PCI-DSS compliant providers). We do
+        <strong>not</strong> store your full card number, CVV, UPI PIN, or banking password on our servers. We
+        receive only transaction references, order status, and the item purchased so we can grant access to your
+        digital edition.
+      </p>
+
+      <h2>4. Online Catalog &amp; Embedded Video Courses</h2>
+      <ul>
+        <li>
+          <strong>Catalog Loading:</strong> Swadhyay fetches catalog listings over HTTPS from
+          <code>https://rahul-theprofessor.github.io/swadhyay/</code> (and any configured secure catalog host).
+        </li>
+        <li>
+          <strong>Embedded Videos:</strong> Video lessons are streamed via embedded YouTube players. Playback
+          is governed by
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&rsquo;s Privacy Policy</a>
+          and YouTube&rsquo;s Terms of Service. Swadhyay does not download YouTube videos to your device.
+        </li>
+      </ul>
+
+      <h2>5. Security</h2>
+      <p>
+        All communication with Swadhyay, Firebase, catalog assets, and embedded video streams uses encrypted
+        HTTPS/TLS connections. Cleartext HTTP traffic is disabled in the Android application.
+      </p>
+
+      <h2>6. Data Retention &amp; Deletion</h2>
+      <p>
+        You may delete locally saved books, audiobooks, and preferences at any time by clearing browser/app
+        storage or uninstalling the Android app. To request permanent deletion of your cloud-synced account data
+        (profile, progress, bookmarks, and subscriptions), email us at
+        <code>[YOUR_SUPPORT_EMAIL]</code> from your registered email address, and we will process your request
+        promptly.
+      </p>
+
+      <h2>7. Children&rsquo;s Privacy</h2>
+      <p>
+        Swadhyay does not knowingly collect personal information from children under 13 (or the minimum age
+        required by applicable law in India or your region) without appropriate consent. If you believe personal
+        data was provided improperly, please contact us to have it removed.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy periodically as new features or payment options are introduced. Any
+        changes will be posted on this page with an updated &ldquo;Last Updated&rdquo; date.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        For privacy questions, grievances, or data-deletion requests, please contact:<br />
+        <strong>Rahul Mewada — Swadhyay</strong><br />
+        Email: <code>[YOUR_SUPPORT_EMAIL]</code>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Swadhyay</strong>
+        <span>&copy; 2026 Rahul Mewada</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="./">Storefront</a>
+        <a href="app/">Web App</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund-policy.html">Refunds</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const KEY = "swadhyay_store_theme_v1";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const mq = window.matchMedia("(prefers-color-scheme: light)");
+      const sun = document.getElementById("themeIconSun");
+      const moon = document.getElementById("themeIconMoon");
+      const getMode = () => {
+        const forced = document.documentElement.getAttribute("data-theme");
+        return (forced === "dark" || forced === "light") ? forced : (mq.matches ? "light" : "dark");
+      };
+      const syncUI = (mode) => {
+        if (meta) meta.setAttribute("content", mode === "light" ? "#faf6ee" : "#070709");
+        if (sun && moon) {
+          sun.style.display = mode === "dark" ? "block" : "none";
+          moon.style.display = mode === "light" ? "block" : "none";
+        }
+      };
+      const saved = localStorage.getItem(KEY);
+      if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+      syncUI(getMode());
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const next = getMode() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem(KEY, next);
+        syncUI(next);
+      });
+    })();
+  </script>
+</body>
+</html>

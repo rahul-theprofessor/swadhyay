@@ -12,7 +12,7 @@
   },
   {
     "id": "sample-book",
-    "type": "ebbok",
+    "type": "ebook",
     "tag": "EPUB 3",
     "title": "sample book",
     "author": "gemini",

@@ -593,6 +593,9 @@
         <span>&#8681;</span>
         <span>Install App</span>
       </button>
+      <div class="eyebrow" style="margin-top: 10px; opacity: 0.72; font-size: 10px; letter-spacing: 0.14em;">
+        Android APK &bull; v1.0.0 &bull; 12 MB &bull; Direct Download
+      </div>
     </section>
 
     <div class="search-block">
@@ -1053,9 +1056,19 @@
         showToast("Opening Swadhyay installer...");
         return;
       }
-      if (/android/i.test(navigator.userAgent) && ANDROID_APK_URL) {
-        window.location.href = ANDROID_APK_URL;
-        showToast("Downloading Swadhyay APK...");
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        showToast("On iPhone/iPad: tap Share -> Add to Home Screen.");
+        return;
+      }
+      if (ANDROID_APK_URL) {
+        const link = document.createElement("a");
+        link.href = ANDROID_APK_URL;
+        link.download = "swadhyay.apk";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast("Downloading swadhyay.apk (v1.0.0) — allow 'Install unknown apps' once to install.");
         return;
       }
       if (deferredInstall) {

@@ -1666,9 +1666,12 @@
           ? "Audiobook"
           : "E-Book";
       document.getElementById("choiceTitle").textContent = item.title || "Swadhyay";
-      document.getElementById("choiceDesc").textContent =
-        "Open instantly in the Swadhyay Web App, or download the Android APK for offline reading & listening.";
+      document.getElementById("choiceDesc").textContent = isVideo
+        ? "Stream this course inside the Swadhyay Web App, or download the Android APK."
+        : "This edition downloads and opens directly inside the Swadhyay Web App (or install the Android APK for offline access).";
 
+      // Direct .epub / .m4b file downloads are intentionally disabled on the webpage.
+      // Only video courses may show an external YouTube stream link.
       const extraLink = document.getElementById("choiceExtraLink");
       if (isVideo) {
         const ytUrl = videoId
@@ -1680,18 +1683,24 @@
           extraLink.textContent = videoId ? "Watch Lesson on YouTube" : "Open Playlist on YouTube";
           extraLink.style.display = "inline-flex";
         } else {
+          extraLink.href = "#";
           extraLink.style.display = "none";
         }
-      } else if (item.packageUrl) {
-        extraLink.href = item.packageUrl;
-        extraLink.setAttribute("download", "");
-        extraLink.textContent = isAudio ? "Download Audiobook (.m4b)" : "Download Book (.epub)";
-        extraLink.style.display = "inline-flex";
       } else {
+        extraLink.href = "#";
+        extraLink.removeAttribute("download");
         extraLink.style.display = "none";
       }
 
-      document.getElementById("choiceWebAppLink").href = WEB_APP_URL;
+      const webParams = new URLSearchParams({ open: item.id });
+      if (isVideo && videoId) {
+        webParams.set("video", videoId);
+      }
+      const webAppBtn = document.getElementById("choiceWebAppLink");
+      webAppBtn.href = `${WEB_APP_URL}?${webParams.toString()}`;
+      webAppBtn.textContent = isVideo
+        ? "Open Course in Web App"
+        : "Download & Open in Web App";
       document.getElementById("openChoiceModal").classList.add("open");
     }
 

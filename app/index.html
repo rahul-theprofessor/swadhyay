@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
+    />
+    <title>Swadhyay</title>
+    <meta
+      name="description"
+      content="A Complete learning hub with interactive Books, Audiobooks, pdf, online cources and more....."
+    />
+    <meta property="og:title" content="Swadhyay" />
+    <meta
+      property="og:description"
+      content="A Complete learning hub with interactive Books, Audiobooks, pdf, online cources and more....."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/swadhyay/app/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/swadhyay/app/pwa-512x512.png" />
+
+    <!-- Cross-platform PWA & iPadOS / iOS Safari Standalone Meta Tags -->
+    <meta name="theme-color" content="#FAF6EE" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Swadhyay" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/swadhyay/app/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/swadhyay/app/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/swadhyay/app/favicon-32x32.png" />
+    <link rel="icon" href="/swadhyay/app/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        // Suppress benign Chromium ResizeObserver loop notifications before module scripts or overlays attach
+        try {
+          window.addEventListener(
+            'error',
+            function (ev) {
+              if (
+                ev &&
+                typeof ev.message === 'string' &&
+                /^ResizeObserver loop (?:completed with undelivered notifications|limit exceeded)\.?$/i.test(
+                  ev.message
+                )
+              ) {
+                ev.stopImmediatePropagation();
+                ev.preventDefault();
+              }
+            },
+            true
+          );
+        } catch (_) {}
+        try {
+          var prefersDark =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = prefersDark ? 'night' : 'pearl';
+          var raw = window.localStorage.getItem('interactive_library_reader_settings_v1');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (
+              parsed &&
+              parsed.themeMode === 'manual' &&
+              (parsed.theme === 'pearl' || parsed.theme === 'sepia' || parsed.theme === 'night')
+            ) {
+              theme = parsed.theme;
+            }
+          }
+          var root = document.documentElement;
+          var isNight = theme === 'night';
+          root.dataset.theme = theme;
+          root.classList.toggle('night', isNight);
+          root.classList.toggle('dark', isNight);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isNight ? '#000000' : '#FAF6EE');
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/swadhyay/app/assets/index-3W5iXRE2.js"></script>
+    <link rel="stylesheet" crossorigin href="/swadhyay/app/assets/index-CdaKEBgi.css">
+  <link rel="manifest" href="/swadhyay/app/manifest.json"></head>
+  <body class="bg-[#FAF6EE] text-[#26211C] night:bg-night-bg night:text-white antialiased selection:bg-[#9A5A2B] selection:text-white night:selection:bg-[#D8A170] night:selection:text-black">
+    <div id="root"></div>
+  </body>
+</html>

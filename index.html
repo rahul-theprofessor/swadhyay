@@ -589,18 +589,29 @@
     <section class="hero">
       <div class="eyebrow">Read At Your Own Pace</div>
       <h1 class="wordmark serif">Swadhyay</h1>
-      <a
-        class="install-pill"
-        id="installAppBtn"
-        href="https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk"
-        download="swadhyay.apk"
-        style="text-decoration: none;"
-      >
-        <span>&#8681;</span>
-        <span>Download APK</span>
-      </a>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;">
+        <a
+          class="install-pill"
+          id="installAppBtn"
+          href="https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk"
+          download="swadhyay.apk"
+          style="text-decoration: none;"
+        >
+          <span>&#8681;</span>
+          <span>Download APK</span>
+        </a>
+        <a
+          class="install-pill"
+          id="openWebAppBtn"
+          href="https://rahul-theprofessor.github.io/swadhyay/app/"
+          style="text-decoration: none; background: transparent; color: var(--fg, #26211c); border: 1px solid currentColor;"
+        >
+          <span>&#8599;</span>
+          <span>Open Web App</span>
+        </a>
+      </div>
       <div class="eyebrow" style="margin-top: 10px; opacity: 0.72; font-size: 10px; letter-spacing: 0.14em;">
-        Android APK &bull; v1.0.0 &bull; 11.2 MB &bull; Direct Install
+        Android APK &bull; v1.0.0 &bull; 11.2 MB &nbsp;|&nbsp; Or read instantly in Web App
       </div>
     </section>
 
@@ -659,10 +670,54 @@
     </div>
   </div>
 
+  <div id="openChoiceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+    <div class="modal-card">
+      <div class="eyebrow" id="choiceEyebrow" style="margin-bottom: 4px;">Open Content</div>
+      <h3 class="serif" id="choiceTitle" style="margin: 0 0 8px; font-size: 1.55rem; font-weight: 400;">Swadhyay</h3>
+      <p id="choiceDesc" style="margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+        Choose how you want to open this item:
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a
+          class="btn-action primary"
+          id="choiceWebAppLink"
+          href="https://rahul-theprofessor.github.io/swadhyay/app/"
+          style="text-decoration: none; text-align: center; display: block;"
+        >
+          Open in Swadhyay Web App
+        </a>
+        <a
+          class="btn-action"
+          id="choiceExtraLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration: none; text-align: center; display: none;"
+        >
+          Watch / Download File
+        </a>
+        <a
+          class="btn-action"
+          id="choiceApkLink"
+          href="https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk"
+          download="swadhyay.apk"
+          style="text-decoration: none; text-align: center; display: block;"
+        >
+          Download Android APK (v1.0.0 &bull; 11.2 MB)
+        </a>
+      </div>
+      <div class="action-row" style="justify-content: space-between; align-items: center; margin-top: 14px;">
+        <button class="ghost-link" type="button" id="choiceDeepLinkBtn">Already installed? Open in App</button>
+        <button class="btn-action" type="button" id="closeChoiceBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
     const CATALOG_URL = "https://rahul-theprofessor.github.io/swadhyay/catalog.json";
+    const WEB_APP_URL = "https://rahul-theprofessor.github.io/swadhyay/app/";
     const DEEP_LINK_SCHEME = "swadhyay://";
     const ANDROID_APK_URL = "https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk";
     let CATALOG_ITEMS = [];
@@ -920,17 +975,86 @@
       window.location.href = `${DEEP_LINK_SCHEME}${path}?${query}`;
     }
 
+    let pendingDeepLink = null;
+
+    function showOpenChoiceModal(item, deepLinkPath, deepLinkParams, videoId = "") {
+      pendingDeepLink = { path: deepLinkPath, params: deepLinkParams };
+      const isVideo = item.type === "video";
+      const isAudio = item.type === "audiobook";
+      document.getElementById("choiceEyebrow").textContent = isVideo
+        ? "Video Course"
+        : isAudio
+          ? "Audiobook"
+          : "E-Book";
+      document.getElementById("choiceTitle").textContent = item.title || "Swadhyay";
+      document.getElementById("choiceDesc").textContent =
+        "Open instantly in the Swadhyay Web App, or download the Android APK for offline reading & listening.";
+
+      const extraLink = document.getElementById("choiceExtraLink");
+      if (isVideo) {
+        const ytUrl = videoId
+          ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}${item.playlistId ? `&list=${encodeURIComponent(item.playlistId)}` : ""}`
+          : item.streamUrl || (item.playlistId ? `https://www.youtube.com/playlist?list=${encodeURIComponent(item.playlistId)}` : "");
+        if (ytUrl) {
+          extraLink.href = ytUrl;
+          extraLink.removeAttribute("download");
+          extraLink.textContent = videoId ? "Watch This Lesson on YouTube" : "Open Playlist on YouTube";
+          extraLink.style.display = "block";
+        } else {
+          extraLink.style.display = "none";
+        }
+      } else if (item.packageUrl) {
+        extraLink.href = item.packageUrl;
+        extraLink.setAttribute("download", "");
+        extraLink.textContent = isAudio ? "Download Audiobook File (.m4b)" : "Download Book File (.epub)";
+        extraLink.style.display = "block";
+      } else {
+        extraLink.style.display = "none";
+      }
+
+      document.getElementById("choiceWebAppLink").href = WEB_APP_URL;
+      document.getElementById("openChoiceModal").classList.add("open");
+    }
+
+    document.getElementById("closeChoiceBtn").addEventListener("click", () => {
+      document.getElementById("openChoiceModal").classList.remove("open");
+    });
+
+    document.getElementById("openChoiceModal").addEventListener("click", (e) => {
+      if (e.target.id === "openChoiceModal") {
+        e.currentTarget.classList.remove("open");
+      }
+    });
+
+    document.getElementById("choiceDeepLinkBtn").addEventListener("click", () => {
+      document.getElementById("openChoiceModal").classList.remove("open");
+      if (pendingDeepLink) {
+        openDeepLink(pendingDeepLink.path, pendingDeepLink.params);
+        showToast("Trying to open Swadhyay App...");
+      }
+    });
+
     // Explicitly triggers download to app's local storage + My Library.
     // Nothing is marked offline/ready in My Library until the app sends a "ready" ack.
     function triggerDownloadToLibrary(itemId) {
+      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
+      if (!item) return;
+
+      if (!hasNativeBridge()) {
+        if (item.type === "video") {
+          showOpenChoiceModal(item, "subscribe", { id: item.id, playlistId: item.playlistId || "" });
+        } else {
+          showOpenChoiceModal(item, "download", { id: item.id, type: item.type, url: item.packageUrl || "" });
+        }
+        return;
+      }
+
       const user = getUser();
       if (!user) {
         showToast("Please Log In first.");
         openAuth(false);
         return;
       }
-      const item = CATALOG_ITEMS.find((x) => x.id === itemId);
-      if (!item) return;
       const emailKey = user.email.trim().toLowerCase();
 
       if (item.type === "video") {
@@ -971,9 +1095,8 @@
           storeInLocalLibrary: false
         };
 
-        const sent = postBridge(payload);
-        if (!sent) openDeepLink("subscribe", { id: item.id, playlistId: item.playlistId });
-        showToast(sent ? "Saving playlist thumbnail locally (videos stay online)..." : "Opening Swadhyay app...");
+        postBridge(payload);
+        showToast("Saving playlist thumbnail locally (videos stay online)...");
       } else {
         setAckEntry(emailKey, item.id, {
           kind: "local_file",
@@ -997,18 +1120,8 @@
           }
         };
 
-        const sent = postBridge(payload);
-        if (!sent) {
-          openDeepLink("download", { id: item.id, type: item.type, url: item.packageUrl });
-          setAckEntry(emailKey, item.id, {
-            kind: "local_file",
-            status: "failed",
-            localPath: "",
-            reason: "Open inside Swadhyay app to download offline"
-          });
-        } else {
-          showToast("Downloading file & cover to My Library...");
-        }
+        postBridge(payload);
+        showToast("Downloading file & cover to My Library...");
       }
       render();
     }
@@ -1017,6 +1130,10 @@
     function openVideoStream(itemId, videoId = "") {
       const item = CATALOG_ITEMS.find((x) => x.id === itemId);
       if (!item) return;
+      if (!hasNativeBridge()) {
+        showOpenChoiceModal(item, "stream", { id: item.id, playlistId: item.playlistId || "", videoId }, videoId);
+        return;
+      }
       const payload = {
         type: "OPEN_VIDEO_STREAM",
         id: item.id,
@@ -1029,16 +1146,19 @@
         downloadVideo: false,
         streamOnlineOnly: true
       };
-      const sent = postBridge(payload);
-      if (!sent) openDeepLink("stream", { id: item.id, playlistId: item.playlistId, videoId });
+      postBridge(payload);
       showToast(`Streaming online in Swadhyay: ${item.title}`);
     }
 
     function openLocalItem(itemId) {
       const item = CATALOG_ITEMS.find((x) => x.id === itemId);
       if (!item) return;
+      if (!hasNativeBridge()) {
+        showOpenChoiceModal(item, "library", { id: item.id });
+        return;
+      }
       const ack = getAckEntry(getUserEmailKey(), item.id);
-      const sent = postBridge({
+      postBridge({
         type: "OPEN_LOCAL_ITEM",
         id: item.id,
         typeName: item.type,
@@ -1048,7 +1168,6 @@
         localThumbnailPath: ack?.localThumbnailPath || "",
         packageUrl: item.packageUrl
       });
-      if (!sent) openDeepLink("library", { id: item.id });
       showToast("Opening offline file from My Library...");
     }
 

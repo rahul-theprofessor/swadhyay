@@ -3,134 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Swadhyay — Storefront &amp; Online Catalog</title>
-  <meta name="theme-color" content="#000000" />
-  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Swadhyay — Digital Bookstore &amp; Learning Hub</title>
+  <meta
+    name="description"
+    content="Explore interactive eBooks, audiobooks, PDFs, and video courses on Swadhyay. Read instantly in the Web App or download the Android APK."
+  />
+  <meta property="og:title" content="Swadhyay — Digital Bookstore & Learning Hub" />
+  <meta
+    property="og:description"
+    content="Interactive eBooks, audiobooks, PDFs, and video courses for focused study. Open in Web App or install the Android APK."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://rahul-theprofessor.github.io/swadhyay/app/pwa-512x512.png" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" type="image/png" href="app/swadhyay-logo.png" />
+  <link rel="apple-touch-icon" href="app/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
-    /* Default: Pure Black Dark Mode (Swadhyay signature) */
+    /* =====================================================================
+       Swadhyay Editorial Bookstore Design System (Dark Default + Light Mode)
+       ===================================================================== */
     :root,
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #000000;
-      --surface: #090a0d;
-      --surface-elevated: #0f1116;
-      --ink: #f6f2e9;
-      --muted: #a3a9b3;
-      --gold: #d4953a;
-      --gold-soft: rgba(212, 149, 58, 0.14);
-      --line: rgba(255, 255, 255, 0.16);
-      --line-strong: rgba(255, 255, 255, 0.42);
-      --dot-pattern: rgba(255, 255, 255, 0.085);
-      --header-bg: rgba(0, 0, 0, 0.94);
-      --playlist-bg: #050608;
-      --cover-bg: #12161e;
-      --input-bg: #000000;
-      --toast-bg: #11151d;
-      --accent-green: #34d399;
+      --bg: #070709;
+      --bg-subtle: #0d0e12;
+      --surface: #111318;
+      --surface-hover: #161921;
+      --surface-elevated: #191c25;
+      --ink: #f5f1e8;
+      --ink-secondary: #c9c3b8;
+      --muted: #8f95a1;
+      --gold: #dca14b;
+      --gold-hover: #eab566;
+      --gold-ink: #120d06;
+      --gold-soft: rgba(220, 161, 75, 0.14);
+      --gold-border: rgba(220, 161, 75, 0.42);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --header-bg: rgba(7, 7, 9, 0.84);
+      --cover-bg: #171a22;
+      --cover-grad-a: #1d202b;
+      --cover-grad-b: #101218;
+      --playlist-bg: #0c0e13;
+      --input-bg: #111318;
+      --toast-bg: #191d26;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+      --backdrop: rgba(0, 0, 0, 0.78);
+      --accent-green: #4ade80;
+      --accent-green-soft: rgba(74, 222, 128, 0.11);
       --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.12);
       --accent-red: #f87171;
-      --max-w: 840px;
+      --accent-red-soft: rgba(248, 113, 113, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --max-w: 1120px;
     }
 
-    /* Light Mode */
     :root[data-theme="light"] {
       color-scheme: light;
-      --bg: #f8f6f1;
+      --bg: #faf6ee;
+      --bg-subtle: #f3ede0;
       --surface: #ffffff;
-      --surface-elevated: #f1ede4;
-      --ink: #16181d;
-      --muted: #5c6370;
-      --gold: #b0741f;
-      --gold-soft: rgba(176, 116, 31, 0.12);
-      --line: rgba(22, 24, 29, 0.14);
-      --line-strong: rgba(22, 24, 29, 0.34);
-      --dot-pattern: rgba(22, 24, 29, 0.08);
-      --header-bg: rgba(248, 246, 241, 0.94);
-      --playlist-bg: #f4f1ea;
-      --cover-bg: #ebe6dc;
+      --surface-hover: #fffdf9;
+      --surface-elevated: #f5efe3;
+      --ink: #221d18;
+      --ink-secondary: #4d453d;
+      --muted: #766c61;
+      --gold: #9a5a2b;
+      --gold-hover: #83491f;
+      --gold-ink: #ffffff;
+      --gold-soft: rgba(154, 90, 43, 0.11);
+      --gold-border: rgba(154, 90, 43, 0.36);
+      --line: rgba(34, 29, 24, 0.11);
+      --line-strong: rgba(34, 29, 24, 0.24);
+      --header-bg: rgba(250, 246, 238, 0.88);
+      --cover-bg: #ebe3d5;
+      --cover-grad-a: #f2ebe0;
+      --cover-grad-b: #e2d8c6;
+      --playlist-bg: #f8f3ea;
       --input-bg: #ffffff;
-      --toast-bg: #1c1f26;
-      --accent-green: #059669;
-      --accent-amber: #b45309;
-      --accent-red: #dc2626;
+      --toast-bg: #221d18;
+      --shadow-sm: 0 2px 10px rgba(34, 29, 24, 0.05);
+      --shadow-md: 0 12px 32px rgba(34, 29, 24, 0.09);
+      --shadow-lg: 0 24px 60px rgba(34, 29, 24, 0.18);
+      --backdrop: rgba(24, 20, 16, 0.56);
+      --accent-green: #0f7648;
+      --accent-green-soft: rgba(15, 118, 72, 0.1);
+      --accent-amber: #a1520a;
+      --accent-amber-soft: rgba(161, 82, 10, 0.1);
+      --accent-red: #b91c1c;
+      --accent-red-soft: rgba(185, 28, 28, 0.09);
     }
 
-    /* Auto-adapt to OS/browser preference when no explicit data-theme is forced */
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]):not([data-theme="light"]) {
         color-scheme: light;
-        --bg: #f8f6f1;
+        --bg: #faf6ee;
+        --bg-subtle: #f3ede0;
         --surface: #ffffff;
-        --surface-elevated: #f1ede4;
-        --ink: #16181d;
-        --muted: #5c6370;
-        --gold: #b0741f;
-        --gold-soft: rgba(176, 116, 31, 0.12);
-        --line: rgba(22, 24, 29, 0.14);
-        --line-strong: rgba(22, 24, 29, 0.34);
-        --dot-pattern: rgba(22, 24, 29, 0.08);
-        --header-bg: rgba(248, 246, 241, 0.94);
-        --playlist-bg: #f4f1ea;
-        --cover-bg: #ebe6dc;
+        --surface-hover: #fffdf9;
+        --surface-elevated: #f5efe3;
+        --ink: #221d18;
+        --ink-secondary: #4d453d;
+        --muted: #766c61;
+        --gold: #9a5a2b;
+        --gold-hover: #83491f;
+        --gold-ink: #ffffff;
+        --gold-soft: rgba(154, 90, 43, 0.11);
+        --gold-border: rgba(154, 90, 43, 0.36);
+        --line: rgba(34, 29, 24, 0.11);
+        --line-strong: rgba(34, 29, 24, 0.24);
+        --header-bg: rgba(250, 246, 238, 0.88);
+        --cover-bg: #ebe3d5;
+        --cover-grad-a: #f2ebe0;
+        --cover-grad-b: #e2d8c6;
+        --playlist-bg: #f8f3ea;
         --input-bg: #ffffff;
-        --toast-bg: #1c1f26;
-        --accent-green: #059669;
-        --accent-amber: #b45309;
-        --accent-red: #dc2626;
+        --toast-bg: #221d18;
+        --shadow-sm: 0 2px 10px rgba(34, 29, 24, 0.05);
+        --shadow-md: 0 12px 32px rgba(34, 29, 24, 0.09);
+        --shadow-lg: 0 24px 60px rgba(34, 29, 24, 0.18);
+        --backdrop: rgba(24, 20, 16, 0.56);
+        --accent-green: #0f7648;
+        --accent-green-soft: rgba(15, 118, 72, 0.1);
+        --accent-amber: #a1520a;
+        --accent-amber-soft: rgba(161, 82, 10, 0.1);
+        --accent-red: #b91c1c;
+        --accent-red-soft: rgba(185, 28, 28, 0.09);
       }
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--dot-pattern) 1px, transparent 1px);
-      background-size: 22px 22px;
+      background:
+        radial-gradient(ellipse 90% 420px at 50% -120px, var(--gold-soft), transparent 72%),
+        var(--bg);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
     }
 
     .serif {
       font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
     }
 
+    /* ---------- Sticky Header ---------- */
     .top-bar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: var(--header-bg);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 10px;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .top-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.85rem;
+      gap: 16px;
     }
 
-    .top-left {
-      display: flex;
+    .brand-link {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+      background: #000;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.48rem;
       font-weight: 600;
+      font-style: italic;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .bridge-dot {
@@ -138,101 +253,258 @@
       height: 7px;
       border-radius: 999px;
       background: var(--muted);
-      display: inline-block;
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
     }
 
     .bridge-dot.connected {
       background: var(--accent-green);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+      opacity: 1;
+      box-shadow: 0 0 8px var(--accent-green-soft);
     }
 
     .top-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .user-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-border);
+      color: var(--gold);
     }
 
     .ghost-link {
       background: transparent;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       color: var(--ink);
-      padding: 5px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.74rem;
-      letter-spacing: 0.07em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
     }
 
     .ghost-link:hover {
       border-color: var(--gold);
       color: var(--gold);
+      background: var(--gold-soft);
     }
 
+    /* ---------- Main Container ---------- */
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 32px 20px 88px;
+      padding: 0 24px 72px;
     }
 
+    /* ---------- Hero ---------- */
     .hero {
       text-align: center;
-      padding: 14px 0 30px;
+      padding: 58px 0 42px;
+      position: relative;
     }
 
     .eyebrow {
       font-size: 0.72rem;
-      letter-spacing: 0.25em;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+      color: var(--gold);
+      margin-bottom: 14px;
     }
 
     .wordmark {
-      margin: 0 0 22px;
-      font-size: clamp(2.8rem, 7.5vw, 4.4rem);
-      font-weight: 400;
+      margin: 0 auto 14px;
+      font-size: clamp(3.3rem, 8.2vw, 5.1rem);
+      font-weight: 600;
       font-style: italic;
-      color: var(--gold);
-      line-height: 1.02;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 0.98;
     }
 
-    .install-pill {
+    .hero-subtitle {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      color: var(--ink-secondary);
+      font-size: clamp(0.98rem, 2vw, 1.08rem);
+      line-height: 1.62;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-hero {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 24px;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 26px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
       font-size: 0.88rem;
-      letter-spacing: 0.05em;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
 
-    .install-pill:hover {
+    .btn-hero-primary {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border: 1px solid var(--gold);
+      box-shadow: 0 8px 24px var(--gold-soft);
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--gold-hover);
+      border-color: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-hero-secondary:hover {
       border-color: var(--gold);
       color: var(--gold);
       transform: translateY(-1px);
     }
 
-    .search-block {
-      margin: 14px 0 30px;
+    .hero-meta {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ---------- Feature Strip ---------- */
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 44px;
+    }
+
+    .feature-item {
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .feature-item + .feature-item {
+      border-left: 1px solid var(--line);
+    }
+
+    .feature-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .feature-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ---------- Catalog Header, Search & Tabs ---------- */
+    .store-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .archive-head {
+      min-width: 220px;
+    }
+
+    .archive-title {
+      margin: 0 0 6px;
+      font-size: clamp(2rem, 4.2vw, 2.7rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .counts-row {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 380px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
     }
 
     .search-input {
       width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line);
+      height: 44px;
+      background: var(--input-bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
       color: var(--ink);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-size: 1.35rem;
-      padding: 10px 2px 12px;
+      font-size: 0.9rem;
+      padding: 0 38px 0 42px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .search-input::placeholder {
@@ -240,27 +512,12 @@
     }
 
     .search-input:focus {
-      border-bottom-color: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
     }
 
-    .archive-head {
-      margin-bottom: 18px;
-    }
-
-    .archive-title {
-      margin: 4px 0 8px;
-      font-size: clamp(2.25rem, 5vw, 3.15rem);
-      font-weight: 400;
-      line-height: 1.04;
-      color: var(--ink);
-    }
-
-    .counts-row {
-      font-size: 0.74rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      line-height: 1.5;
+    .search-input::-webkit-search-cancel-button {
+      cursor: pointer;
     }
 
     .tabs {
@@ -272,8 +529,7 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .tabs::-webkit-scrollbar {
@@ -283,17 +539,35 @@
     .tab-btn {
       position: relative;
       flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.93rem;
-      padding: 4px 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 10px 0 13px;
       cursor: pointer;
+      transition: color 0.18s ease;
     }
 
-    .tab-btn span {
-      margin-left: 6px;
-      font-size: 0.78rem;
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 600;
       color: var(--muted);
     }
 
@@ -302,101 +576,200 @@
       font-weight: 600;
     }
 
+    .tab-btn.active .tab-count {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
     .tab-btn.active::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -13px;
+      bottom: -1px;
       height: 2px;
       background: var(--gold);
+      border-radius: 2px 2px 0 0;
     }
 
+    /* ---------- Store Grid & Cards ---------- */
     .item-list {
       display: grid;
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
     }
 
     .item-row {
       display: grid;
-      grid-template-columns: 152px 1fr;
+      grid-template-columns: 142px minmax(0, 1fr);
       gap: 20px;
-      align-items: start;
-      padding: 18px;
+      padding: 20px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      scroll-margin-top: 72px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      scroll-margin-top: 84px;
+    }
+
+    .item-row:hover {
+      border-color: var(--line-strong);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .item-row.featured-video {
+      grid-column: 1 / -1;
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .item-row.empty-state {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 48px 24px;
     }
 
     .cover-box {
+      position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 6px;
+      border-radius: 9px;
       border: 1px solid var(--line);
-      background: var(--cover-bg);
+      background: linear-gradient(155deg, var(--cover-grad-a) 0%, var(--cover-grad-b) 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12px;
+      padding: 14px 12px;
       overflow: hidden;
+      box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .cover-box.has-img {
+      padding: 0;
     }
 
     .cover-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 4px;
       display: block;
       background: var(--cover-bg);
     }
 
     .cover-tag {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
-    .cover-title {
+    .cover-center {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1rem;
-      line-height: 1.2;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.18;
       color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cover-author {
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .item-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .item-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .price-tag {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .price-tag.free {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      background: var(--accent-green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .item-title {
-      margin: 0 0 5px;
-      font-size: 1.44rem;
-      font-weight: 400;
-      line-height: 1.2;
+      margin: 0 0 4px;
+      font-size: 1.48rem;
+      font-weight: 600;
+      line-height: 1.18;
       color: var(--ink);
+      letter-spacing: -0.01em;
     }
 
     .item-author {
       color: var(--muted);
-      font-size: 0.91rem;
+      font-size: 0.87rem;
       margin-bottom: 10px;
     }
 
-    .meta-line {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
       border: 1px solid var(--line);
       color: var(--muted);
       background: var(--surface-elevated);
@@ -404,43 +777,44 @@
 
     .status-pill.ready {
       color: var(--accent-green);
-      border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(52, 211, 153, 0.08);
+      border-color: var(--accent-green-soft);
+      background: var(--accent-green-soft);
     }
 
     .status-pill.downloading {
       color: var(--gold);
-      border-color: rgba(212, 149, 58, 0.45);
+      border-color: var(--gold-border);
       background: var(--gold-soft);
     }
 
     .status-pill.failed {
       color: var(--accent-red);
-      border-color: rgba(248, 113, 113, 0.45);
-      background: rgba(248, 113, 113, 0.08);
+      border-color: var(--accent-red-soft);
+      background: var(--accent-red-soft);
     }
 
     .playlist-scroll {
-      margin: 0 0 14px;
-      max-height: 136px;
+      margin: 2px 0 14px;
+      max-height: 168px;
       overflow-y: auto;
       overscroll-behavior: contain;
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       background: var(--playlist-bg);
-      padding: 4px 10px;
+      padding: 2px 0;
     }
 
     .playlist-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 7px 2px;
+      gap: 12px;
+      padding: 8px 12px;
       border-bottom: 1px solid var(--line);
       font-size: 0.83rem;
-      color: var(--ink);
+      color: var(--ink-secondary);
       cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .playlist-row:last-child {
@@ -448,7 +822,41 @@
     }
 
     .playlist-row:hover {
+      background: var(--gold-soft);
       color: var(--gold);
+    }
+
+    .playlist-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .playlist-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 20px;
+      text-align: right;
+    }
+
+    .playlist-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .playlist-dur {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .item-footer {
+      margin-top: auto;
+      padding-top: 8px;
     }
 
     .action-row {
@@ -459,15 +867,28 @@
     }
 
     .btn-action {
-      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 18px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: transparent;
       color: var(--ink);
-      font-size: 0.78rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      font-size: 0.79rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
       cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-action:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
     }
 
     .btn-action:disabled {
@@ -476,29 +897,98 @@
     }
 
     .btn-action.primary {
+      background: var(--gold);
       border-color: var(--gold);
-      color: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    .btn-action.primary:hover:not(:disabled) {
+      background: var(--gold-hover);
+      border-color: var(--gold-hover);
+      color: var(--gold-ink);
+      transform: translateY(-1px);
     }
 
     .btn-action.saved {
       border-color: var(--accent-green);
       color: var(--accent-green);
+      background: var(--accent-green-soft);
     }
 
     .btn-action.sub {
-      border-color: var(--accent-amber);
-      color: var(--accent-amber);
+      border-color: var(--gold-border);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .btn-action.sub:hover:not(:disabled) {
+      background: var(--gold);
+      color: var(--gold-ink);
     }
 
     .btn-action.danger {
       border-color: var(--accent-red);
       color: var(--accent-red);
+      background: var(--accent-red-soft);
     }
 
+    /* ---------- Footer ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 24px 40px;
+      background: var(--bg-subtle);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-brand strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ---------- Modals ---------- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: var(--backdrop);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -508,143 +998,315 @@
 
     .modal-backdrop.open {
       display: flex;
+      animation: fadeIn 0.16s ease;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      padding: 22px;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .field label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .field input {
       width: 100%;
-      padding: 10px 12px;
+      height: 42px;
+      padding: 0 13px;
       background: var(--input-bg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
       color: var(--ink);
+      font-size: 0.92rem;
     }
 
+    .field input:focus {
+      border-color: var(--gold);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-stack .btn-action {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    /* ---------- Loading Skeleton ---------- */
+    .skeleton {
+      height: 180px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-elevated) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ---------- Toast ---------- */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
+      bottom: max(22px, env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
       background: var(--toast-bg);
-      border: 1px solid var(--gold);
+      border: 1px solid var(--gold-border);
       color: #f6f2e9;
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 999px;
       font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
       display: none;
       z-index: 200;
-      max-width: 92vw;
+      max-width: min(92vw, 460px);
       text-align: center;
+      line-height: 1.4;
     }
 
     .toast.show {
       display: block;
+      animation: slideUp 0.16s ease;
     }
 
-    @media (max-width: 600px) {
-      .item-row {
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .item-list {
         grid-template-columns: 1fr;
       }
-      .cover-box {
-        max-width: 190px;
+      .item-row.featured-video {
+        grid-template-columns: 164px minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar-inner {
+        padding: 10px 16px;
+      }
+      .brand-sub,
+      .user-pill {
+        display: none;
+      }
+      .container {
+        padding: 0 16px 56px;
+      }
+      .hero {
+        padding: 40px 0 30px;
+      }
+      .btn-hero {
+        width: 100%;
+        max-width: 300px;
+      }
+      .feature-strip {
+        grid-template-columns: 1fr;
+        margin-bottom: 32px;
+      }
+      .feature-item {
+        padding: 13px 16px;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .feature-item + .feature-item {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+      .feature-label {
+        margin-bottom: 0;
+        white-space: nowrap;
+      }
+      .store-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .search-wrap {
+        max-width: none;
+      }
+      .item-row,
+      .item-row.featured-video {
+        grid-template-columns: 98px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+      }
+      .item-title {
+        font-size: 1.24rem;
+      }
+      .cover-center {
+        font-size: 0.85rem;
+      }
+      .cover-author {
+        display: none;
+      }
+      .item-row.featured-video .playlist-scroll {
+        margin-left: -112px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
   <header class="top-bar">
-    <div class="top-left">
-      <span class="bridge-dot" id="bridgeDot" title="App bridge status"></span>
-      <span>Swadhyay</span>
-      <span style="color: var(--muted); font-weight: 400;">Online Catalog</span>
-    </div>
-    <div class="top-actions">
-      <span id="userPill" style="color: var(--muted);">Guest</span>
-      <button class="ghost-link" id="authBtn" type="button">Log In</button>
+    <div class="top-bar-inner">
+      <a class="brand-link" href="#top" aria-label="Swadhyay Home">
+        <img class="brand-logo" src="app/swadhyay-logo.png" alt="Swadhyay" />
+        <span class="brand-text">
+          <span class="brand-name">Swadhyay</span>
+          <span class="brand-sub">Digital Store</span>
+        </span>
+        <span class="bridge-dot" id="bridgeDot" title="App bridge status"></span>
+      </a>
+      <div class="top-actions">
+        <span class="user-pill" id="userPill">Guest</span>
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="ghost-link" id="authBtn" type="button">Log In</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
     <section class="hero">
-      <div class="eyebrow">Read At Your Own Pace</div>
+      <div class="eyebrow">Read &bull; Listen &bull; Learn</div>
       <h1 class="wordmark serif">Swadhyay</h1>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;">
+      <p class="hero-subtitle">
+        A focused digital library for interactive EPUB books, audiobooks, PDFs, and curated video courses — available on Android and directly in your browser.
+      </p>
+      <div class="hero-cta-row">
         <a
-          class="install-pill"
+          class="btn-hero btn-hero-primary"
           id="installAppBtn"
           href="https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk"
           download="swadhyay.apk"
-          style="text-decoration: none;"
         >
-          <span>&#8681;</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Download APK</span>
         </a>
         <a
-          class="install-pill"
+          class="btn-hero btn-hero-secondary"
           id="openWebAppBtn"
           href="https://rahul-theprofessor.github.io/swadhyay/app/"
-          style="text-decoration: none; background: transparent; color: var(--fg, #26211c); border: 1px solid currentColor;"
         >
-          <span>&#8599;</span>
           <span>Open Web App</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
       </div>
-      <div class="eyebrow" style="margin-top: 10px; opacity: 0.72; font-size: 10px; letter-spacing: 0.14em;">
-        Android APK &bull; v1.0.0 &bull; 11.2 MB &nbsp;|&nbsp; Or read instantly in Web App
+      <div class="hero-meta">
+        Android v1.0.0 &bull; 11.2 MB &bull; Direct install &nbsp;&middot;&nbsp; Instant browser access on iPhone, iPad &amp; Desktop
       </div>
     </section>
 
-    <div class="search-block">
-      <div class="eyebrow" style="margin-bottom: 4px;">Find A Volume</div>
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="Search title or author..."
-        aria-label="Search title or author"
-      />
-    </div>
+    <section class="feature-strip" aria-label="Key highlights">
+      <div class="feature-item">
+        <div class="feature-label">EPUB 3 &amp; PDF Reader</div>
+        <div class="feature-desc">Clean typography, themes &amp; bookmarks</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-label">Audiobooks &amp; Courses</div>
+        <div class="feature-desc">M4B chapters &amp; guided video playlists</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-label">Offline-First Library</div>
+        <div class="feature-desc">Read saved volumes without internet</div>
+      </div>
+    </section>
 
-    <div class="archive-head" id="catalogSection">
-      <div class="eyebrow">Editions</div>
-      <h2 class="archive-title serif">Store.</h2>
-      <div class="counts-row" id="countsSummary">0 EPUB &bull; 0 AUDIO &bull; 0 VIDEO COURSES</div>
-    </div>
+    <section id="catalogSection" aria-labelledby="storeHeading">
+      <div class="store-header">
+        <div class="archive-head">
+          <h2 class="archive-title serif" id="storeHeading">Browse Editions</h2>
+          <div class="counts-row" id="countsSummary">Loading catalog&hellip;</div>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search books, courses, or author..."
+            aria-label="Search books, courses, or author"
+          />
+        </div>
+      </div>
 
-    <nav class="tabs" aria-label="Content categories">
-      <button class="tab-btn active" data-tab="all" type="button">All <span id="cntAll">0</span></button>
-      <button class="tab-btn" data-tab="ebook" type="button">E-Books (EPUB 3) <span id="cntEbook">0</span></button>
-      <button class="tab-btn" data-tab="audiobook" type="button">Audiobooks (MP3) <span id="cntAudio">0</span></button>
-      <button class="tab-btn" data-tab="video" type="button">Video Courses <span id="cntVideo">0</span></button>
-    </nav>
+      <nav class="tabs" aria-label="Content categories">
+        <button class="tab-btn active" data-tab="all" type="button">All <span class="tab-count" id="cntAll">0</span></button>
+        <button class="tab-btn" data-tab="ebook" type="button">E-Books <span class="tab-count" id="cntEbook">0</span></button>
+        <button class="tab-btn" data-tab="audiobook" type="button">Audiobooks <span class="tab-count" id="cntAudio">0</span></button>
+        <button class="tab-btn" data-tab="video" type="button">Video Courses <span class="tab-count" id="cntVideo">0</span></button>
+      </nav>
 
-    <section id="itemsList" class="item-list"></section>
+      <div id="itemsList" class="item-list">
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+      </div>
+    </section>
   </main>
 
-  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Swadhyay</strong>
+        <span>&copy; 2026 Rahul Mewada</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://rahul-theprofessor.github.io/swadhyay/app/">Web App</a>
+        <a href="https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk" download="swadhyay.apk">Android APK</a>
+        <a href="https://rahul-theprofessor.github.io/swadhyay/catalog.json" target="_blank" rel="noopener noreferrer">Catalog Feed</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="modal-card">
-      <h3 class="serif" id="authTitle" style="margin: 0 0 14px; font-size: 1.6rem; font-weight: 400;">Log In</h3>
+      <div class="eyebrow" style="margin-bottom: 4px;">Swadhyay Account</div>
+      <h3 class="serif" id="authTitle" style="margin: 0 0 16px; font-size: 1.7rem; font-weight: 600;">Log In</h3>
       <form id="authForm">
         <div class="field" id="nameField" style="display: none;">
           <label for="authName">Full Name</label>
@@ -652,37 +1314,37 @@
         </div>
         <div class="field">
           <label for="authEmail">Email</label>
-          <input id="authEmail" type="email" required placeholder="rahul@example.com" />
+          <input id="authEmail" type="email" required placeholder="you@example.com" />
         </div>
         <div class="field">
           <label for="authPass">Password</label>
           <input id="authPass" type="password" required minlength="6" placeholder="••••••••" />
         </div>
-        <div class="action-row" style="justify-content: flex-end; margin-top: 14px;">
+        <div class="action-row" style="justify-content: flex-end; margin-top: 18px;">
           <button class="btn-action" type="button" id="closeAuthBtn">Cancel</button>
           <button class="btn-action primary" type="submit" id="authSubmitBtn">Log In</button>
         </div>
       </form>
-      <div class="action-row" style="margin-top: 12px;">
-        <button class="ghost-link" type="button" id="toggleAuthBtn">Create Account (Sign Up)</button>
+      <div class="action-row" style="justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);">
+        <button class="ghost-link" type="button" id="toggleAuthBtn">Create Account</button>
         <button class="ghost-link" type="button" id="logoutBtn" style="display: none;">Log Out</button>
       </div>
     </div>
   </div>
 
+  <!-- Open Choice Modal (Web App vs Download APK) -->
   <div id="openChoiceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
     <div class="modal-card">
-      <div class="eyebrow" id="choiceEyebrow" style="margin-bottom: 4px;">Open Content</div>
-      <h3 class="serif" id="choiceTitle" style="margin: 0 0 8px; font-size: 1.55rem; font-weight: 400;">Swadhyay</h3>
-      <p id="choiceDesc" style="margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
-        Choose how you want to open this item:
+      <div class="eyebrow" id="choiceEyebrow" style="margin-bottom: 6px;">Open Content</div>
+      <h3 class="serif" id="choiceTitle" style="margin: 0 0 8px; font-size: 1.65rem; font-weight: 600; line-height: 1.18;">Swadhyay</h3>
+      <p id="choiceDesc" style="margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; line-height: 1.55;">
+        Choose how you would like to open this edition:
       </p>
-      <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div class="choice-stack">
         <a
           class="btn-action primary"
           id="choiceWebAppLink"
           href="https://rahul-theprofessor.github.io/swadhyay/app/"
-          style="text-decoration: none; text-align: center; display: block;"
         >
           Open in Swadhyay Web App
         </a>
@@ -692,7 +1354,7 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          style="text-decoration: none; text-align: center; display: none;"
+          style="display: none;"
         >
           Watch / Download File
         </a>
@@ -701,19 +1363,18 @@
           id="choiceApkLink"
           href="https://rahul-theprofessor.github.io/swadhyay/downloads/swadhyay.apk"
           download="swadhyay.apk"
-          style="text-decoration: none; text-align: center; display: block;"
         >
           Download Android APK (v1.0.0 &bull; 11.2 MB)
         </a>
       </div>
-      <div class="action-row" style="justify-content: space-between; align-items: center; margin-top: 14px;">
-        <button class="ghost-link" type="button" id="choiceDeepLinkBtn">Already installed? Open in App</button>
+      <div class="action-row" style="justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);">
+        <button class="ghost-link" type="button" id="choiceDeepLinkBtn">Open in Installed App</button>
         <button class="btn-action" type="button" id="closeChoiceBtn">Close</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const CATALOG_URL = "https://rahul-theprofessor.github.io/swadhyay/catalog.json";
@@ -725,16 +1386,16 @@
     const STORE = {
       users: "swadhyay_users_v1",
       session: "swadhyay_session_v1",
-      // Mirrors ONLY what the app confirms via ack (never assumed downloaded before download call)
       nativeAck: "swadhyay_native_ack_v1",
-      // Stores subscribed playlist state (thumbnail saved locally, videos stream online)
-      videoSubs: "swadhyay_video_subs_v1"
+      videoSubs: "swadhyay_video_subs_v1",
+      theme: "swadhyay_store_theme_v1"
     };
 
     let currentTab = "all";
     let searchQuery = "";
     let signupMode = false;
     let deferredInstall = null;
+    let pendingDeepLink = null;
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -750,7 +1411,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => t.classList.remove("show"), 3000);
+      window.__toastT = setTimeout(() => t.classList.remove("show"), 3200);
     }
 
     function readJson(key, fallback) {
@@ -804,11 +1465,6 @@
       writeJson(STORE.nativeAck, all);
     }
 
-    // Native App -> WebView Ack Callback
-    // Expected payload:
-    //   { type: "SAVE_TO_LOCAL_LIBRARY_ACK", userEmail, itemId, status: "downloading"|"ready"|"error"|"failed", localPath?, localThumbnailPath?, reason? }
-    //   { type: "VIDEO_THUMBNAIL_ACK", userEmail, courseId, status: "ready"|"error", localThumbnailPath?, reason? }
-    //   { type: "SYNC_LOCAL_LIBRARY", userEmail, items: [{ itemId, status, localPath, localThumbnailPath }] }
     window.SwadhyayStore = {
       onStoreAck(rawPayload) {
         let ack;
@@ -878,27 +1534,44 @@
       catch (_) { return target; }
     }
 
+    function formatPrice(rawPrice, type) {
+      if (rawPrice === 0 || rawPrice === "0") return { label: "Free", isFree: true };
+      const str = String(rawPrice ?? "").trim();
+      if (!str) return { label: type === "video" ? "₹199" : "₹299", isFree: false };
+      if (str.toLowerCase() === "free") return { label: "Free", isFree: true };
+      return { label: str, isFree: false };
+    }
+
     function normalizeCatalogItem(raw, sourceUrl) {
-      const type = raw.type === "audiobook" || raw.type === "video" ? raw.type : "ebook";
+      const rawType = String(raw.type || "").toLowerCase();
+      const type = rawType === "audiobook" || rawType === "video" ? rawType : "ebook";
       const id = String(raw.id || raw.title || Math.random().toString(36).slice(2, 8));
-      const title = raw.title || "Untitled";
-      const author = raw.author || "Rahul Mewada";
+      const title = String(raw.title || "Untitled").trim();
+      const author = String(raw.author || "Rahul Mewada").trim();
       const thumbnailUrl = resolveUrl(sourceUrl, raw.thumbnailUrl || raw.thumbnail || raw.coverUrl || "");
       const packageUrl = resolveUrl(sourceUrl, raw.downloadUrl || raw.packageUrl || raw.fileUrl || "");
       const playlistId = raw.playlistId || "";
       const videos = Array.isArray(raw.videos) ? raw.videos : [];
       const streamUrl = raw.streamUrl || (playlistId ? `https://www.youtube.com/playlist?list=${playlistId}` : "");
-      const tag = raw.tag || (type === "ebook" ? "EPUB 3" : type === "audiobook" ? "MP3 AUDIO" : "VIDEO PLAYLIST");
-      const meta = raw.meta || (
-        type === "video"
-          ? "THUMBNAIL OFFLINE • VIDEOS STREAM ONLINE"
-          : `${tag} • ${raw.size || "OFFLINE FILE"} • My Library`
-      );
+      const isM4b = packageUrl.toLowerCase().split("?")[0].endsWith(".m4b");
+      const tag = raw.tag || (type === "ebook" ? "EPUB 3" : type === "audiobook" ? (isM4b ? "M4B AUDIO" : "AUDIOBOOK") : "VIDEO COURSE");
+      const priceInfo = formatPrice(raw.price, type);
+      const chaptersCount = Number(raw.chaptersCount || 0);
 
       return {
-        id, type, tag, title, author, meta,
-        price: raw.price || (type === "video" ? "₹199" : "₹299"),
-        thumbnailUrl, packageUrl, streamUrl, playlistId, videos
+        id,
+        type,
+        tag,
+        title,
+        author,
+        chaptersCount,
+        price: priceInfo.label,
+        isFree: priceInfo.isFree,
+        thumbnailUrl,
+        packageUrl,
+        streamUrl,
+        playlistId,
+        videos
       };
     }
 
@@ -912,29 +1585,37 @@
         const list = Array.isArray(data) ? data : (data.items || data.courses || []);
         if (!list.length) throw new Error("Empty catalog list");
         CATALOG_ITEMS = list.map((entry) => normalizeCatalogItem(entry, CATALOG_URL));
-        catalogSource = "github-pages";
+        catalogSource = "live";
         render();
       } catch (err) {
         console.warn("GitHub catalog.json load failed:", err);
         CATALOG_ITEMS = [];
         catalogSource = "error";
         render();
-        showToast("catalog.json load nahi hua — URL, Pages status ya JSON comma check karein.");
       }
     }
 
     function openAuth(isSignup = false) {
       signupMode = isSignup;
-      document.getElementById("authTitle").textContent = isSignup ? "Sign Up" : "Log In";
-      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Log In";
-      document.getElementById("nameField").style.display = isSignup ? "block" : "none";
-      document.getElementById("toggleAuthBtn").textContent = isSignup ? "Already have an account? Log In" : "Create Account (Sign Up)";
-      document.getElementById("logoutBtn").style.display = getUser() ? "inline-block" : "none";
+      const user = getUser();
+      document.getElementById("authTitle").textContent = user ? "Your Account" : (isSignup ? "Create Account" : "Log In");
+      document.getElementById("nameField").style.display = !user && isSignup ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = user ? "Save Profile" : (isSignup ? "Sign Up" : "Log In");
+      document.getElementById("toggleAuthBtn").style.display = user ? "none" : "inline-block";
+      document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
+      document.getElementById("authEmail").value = user?.email || "";
+      document.getElementById("authName").value = user?.name || "";
+      document.getElementById("authPass").value = "";
       document.getElementById("authModal").classList.add("open");
     }
 
     document.getElementById("authBtn").addEventListener("click", () => openAuth(false));
-    document.getElementById("closeAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.remove("open"));
+    document.getElementById("closeAuthBtn").addEventListener("click", () => {
+      document.getElementById("authModal").classList.remove("open");
+    });
+    document.getElementById("authModal").addEventListener("click", (e) => {
+      if (e.target.id === "authModal") e.currentTarget.classList.remove("open");
+    });
     document.getElementById("toggleAuthBtn").addEventListener("click", () => openAuth(!signupMode));
 
     document.getElementById("authForm").addEventListener("submit", (e) => {
@@ -975,8 +1656,6 @@
       window.location.href = `${DEEP_LINK_SCHEME}${path}?${query}`;
     }
 
-    let pendingDeepLink = null;
-
     function showOpenChoiceModal(item, deepLinkPath, deepLinkParams, videoId = "") {
       pendingDeepLink = { path: deepLinkPath, params: deepLinkParams };
       const isVideo = item.type === "video";
@@ -998,16 +1677,16 @@
         if (ytUrl) {
           extraLink.href = ytUrl;
           extraLink.removeAttribute("download");
-          extraLink.textContent = videoId ? "Watch This Lesson on YouTube" : "Open Playlist on YouTube";
-          extraLink.style.display = "block";
+          extraLink.textContent = videoId ? "Watch Lesson on YouTube" : "Open Playlist on YouTube";
+          extraLink.style.display = "inline-flex";
         } else {
           extraLink.style.display = "none";
         }
       } else if (item.packageUrl) {
         extraLink.href = item.packageUrl;
         extraLink.setAttribute("download", "");
-        extraLink.textContent = isAudio ? "Download Audiobook File (.m4b)" : "Download Book File (.epub)";
-        extraLink.style.display = "block";
+        extraLink.textContent = isAudio ? "Download Audiobook (.m4b)" : "Download Book (.epub)";
+        extraLink.style.display = "inline-flex";
       } else {
         extraLink.style.display = "none";
       }
@@ -1021,9 +1700,7 @@
     });
 
     document.getElementById("openChoiceModal").addEventListener("click", (e) => {
-      if (e.target.id === "openChoiceModal") {
-        e.currentTarget.classList.remove("open");
-      }
+      if (e.target.id === "openChoiceModal") e.currentTarget.classList.remove("open");
     });
 
     document.getElementById("choiceDeepLinkBtn").addEventListener("click", () => {
@@ -1034,8 +1711,13 @@
       }
     });
 
-    // Explicitly triggers download to app's local storage + My Library.
-    // Nothing is marked offline/ready in My Library until the app sends a "ready" ack.
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("authModal").classList.remove("open");
+        document.getElementById("openChoiceModal").classList.remove("open");
+      }
+    });
+
     function triggerDownloadToLibrary(itemId) {
       const item = CATALOG_ITEMS.find((x) => x.id === itemId);
       if (!item) return;
@@ -1079,7 +1761,7 @@
           reason: ""
         });
 
-        const payload = {
+        postBridge({
           type: "VIDEO_SUBSCRIBED",
           userEmail: emailKey,
           courseId: item.id,
@@ -1089,13 +1771,10 @@
           playlistId: item.playlistId,
           streamUrl: item.streamUrl,
           videos: item.videos,
-          // CRITICAL: save ONLY thumbnail to My Library; do NOT download video files
           saveThumbnailToLocalLibrary: true,
           downloadVideo: false,
           storeInLocalLibrary: false
-        };
-
-        postBridge(payload);
+        });
         showToast("Saving playlist thumbnail locally (videos stay online)...");
       } else {
         setAckEntry(emailKey, item.id, {
@@ -1106,7 +1785,7 @@
           reason: ""
         });
 
-        const payload = {
+        postBridge({
           type: "SAVE_TO_LOCAL_LIBRARY",
           userEmail: emailKey,
           item: {
@@ -1118,15 +1797,12 @@
             packageUrl: item.packageUrl,
             saveThumbnailToLocalLibrary: true
           }
-        };
-
-        postBridge(payload);
+        });
         showToast("Downloading file & cover to My Library...");
       }
       render();
     }
 
-    // Plays video / playlist online natively inside Swadhyay (never downloads video binary)
     function openVideoStream(itemId, videoId = "") {
       const item = CATALOG_ITEMS.find((x) => x.id === itemId);
       if (!item) return;
@@ -1134,7 +1810,7 @@
         showOpenChoiceModal(item, "stream", { id: item.id, playlistId: item.playlistId || "", videoId }, videoId);
         return;
       }
-      const payload = {
+      postBridge({
         type: "OPEN_VIDEO_STREAM",
         id: item.id,
         title: item.title,
@@ -1145,8 +1821,7 @@
         videos: item.videos || [],
         downloadVideo: false,
         streamOnlineOnly: true
-      };
-      postBridge(payload);
+      });
       showToast(`Streaming online in Swadhyay: ${item.title}`);
     }
 
@@ -1206,25 +1881,39 @@
       const epubCount = CATALOG_ITEMS.filter((i) => i.type === "ebook").length;
       const audioCount = CATALOG_ITEMS.filter((i) => i.type === "audiobook").length;
       const videoCount = CATALOG_ITEMS.filter((i) => i.type === "video").length;
-      const modeLabel = connected ? "APP CONNECTED" : "WEB MODE";
 
       document.getElementById("cntAll").textContent = CATALOG_ITEMS.length;
       document.getElementById("cntEbook").textContent = epubCount;
       document.getElementById("cntAudio").textContent = audioCount;
       document.getElementById("cntVideo").textContent = videoCount;
-      document.getElementById("countsSummary").textContent =
-        `${epubCount} EPUB • ${audioCount} AUDIO • ${videoCount} VIDEO • ${modeLabel} • ${catalogSource.toUpperCase()}`;
 
+      if (catalogSource === "loading") {
+        document.getElementById("countsSummary").textContent = "Loading editions…";
+        return;
+      }
+      if (catalogSource === "error") {
+        document.getElementById("countsSummary").textContent = "Unable to load catalog right now";
+      } else {
+        const modeText = connected ? "App connected" : "Web & Android";
+        document.getElementById("countsSummary").textContent =
+          `${CATALOG_ITEMS.length} editions available — ${modeText}`;
+      }
+
+      const q = searchQuery.trim().toLowerCase();
       const filtered = CATALOG_ITEMS.filter((item) => {
         const tabOk = currentTab === "all" || item.type === currentTab;
-        const q = searchQuery.trim().toLowerCase();
         const searchOk = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
         return tabOk && searchOk;
       });
 
       const listEl = document.getElementById("itemsList");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="item-row"><div class="cover-box"><span class="cover-tag">EMPTY</span><span class="cover-title">No items</span></div><div><h3 class="item-title serif">No matching items</h3><p class="item-author">Try another search or tab.</p></div></div>`;
+        listEl.innerHTML = `
+          <div class="item-row empty-state">
+            <h3 class="item-title serif" style="margin-bottom:6px;">${catalogSource === "error" ? "Could not load catalog" : "No matching editions"}</h3>
+            <p class="item-author" style="margin-bottom:0;">${catalogSource === "error" ? "Please refresh the page to try again." : "Try another search term or switch categories."}</p>
+          </div>
+        `;
         return;
       }
 
@@ -1234,39 +1923,41 @@
         const isDownloading = ack?.status === "downloading";
         const isFailed = ack?.status === "failed" || ack?.status === "error";
         const isSub = subIds.has(item.id);
+        const hasImg = Boolean(item.thumbnailUrl);
 
-        const coverContent = item.thumbnailUrl
+        const coverContent = hasImg
           ? `<img src="${escapeHtml(item.thumbnailUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
-          : `<span class="cover-tag">${escapeHtml(item.tag)}</span><span class="cover-title">${escapeHtml(item.author)}</span>`;
+          : `<span class="cover-tag">${escapeHtml(item.tag)}</span>
+             <span class="cover-center">${escapeHtml(item.title)}</span>
+             <span class="cover-author">${escapeHtml(item.author)}</span>`;
+
+        const typeLabel = item.type === "video"
+          ? `Video Course${item.videos.length ? ` • ${item.videos.length} lessons` : ""}`
+          : item.type === "audiobook"
+            ? `${item.tag}${item.chaptersCount ? ` • ${item.chaptersCount} chapters` : ""}`
+            : item.tag;
 
         let statusHtml = "";
         if (item.type === "video") {
-          if (isReady) {
-            statusHtml = `<div class="status-pill ready">Thumbnail Offline &bull; Streams Online</div>`;
-          } else if (isDownloading) {
-            statusHtml = `<div class="status-pill downloading">Saving Thumbnail...</div>`;
-          } else if (isSub) {
-            statusHtml = `<div class="status-pill">Subscribed &bull; Streams Online</div>`;
-          } else {
-            statusHtml = `<div class="status-pill">Online Stream Only (No Video Download)</div>`;
-          }
+          if (isReady) statusHtml = `<span class="status-pill ready">Saved • Streams online</span>`;
+          else if (isDownloading) statusHtml = `<span class="status-pill downloading">Saving thumbnail…</span>`;
+          else if (isSub) statusHtml = `<span class="status-pill ready">Subscribed</span>`;
+          else statusHtml = `<span class="status-pill">Stream online</span>`;
         } else {
-          if (isReady) {
-            statusHtml = `<div class="status-pill ready">Offline Ready in My Library</div>`;
-          } else if (isDownloading) {
-            statusHtml = `<div class="status-pill downloading">Downloading to My Library...</div>`;
-          } else if (isFailed) {
-            statusHtml = `<div class="status-pill failed">Download Failed &bull; Retry</div>`;
-          } else {
-            statusHtml = `<div class="status-pill">Not Downloaded Yet</div>`;
-          }
+          if (isReady) statusHtml = `<span class="status-pill ready">Offline ready</span>`;
+          else if (isDownloading) statusHtml = `<span class="status-pill downloading">Downloading…</span>`;
+          else if (isFailed) statusHtml = `<span class="status-pill failed">Download failed</span>`;
+          else statusHtml = `<span class="status-pill">Web &amp; Offline APK</span>`;
         }
 
         const videoListHtml = (item.type === "video" && Array.isArray(item.videos) && item.videos.length)
           ? `<div class="playlist-scroll">${item.videos.map((v, idx) => `
               <div class="playlist-row" data-action="play-video" data-id="${escapeHtml(item.id)}" data-video-id="${escapeHtml(v.youtubeId || v.id || "")}">
-                <span>${idx + 1}. ${escapeHtml(v.title || "Lesson")}</span>
-                <span style="color:var(--muted);font-size:0.75rem;">${escapeHtml(v.duration || "")}</span>
+                <span class="playlist-left">
+                  <span class="playlist-num">${String(idx + 1).padStart(2, "0")}</span>
+                  <span class="playlist-title">${escapeHtml(v.title || "Lesson")}</span>
+                </span>
+                <span class="playlist-dur">${escapeHtml(v.duration || "")}</span>
               </div>
             `).join("")}</div>`
           : "";
@@ -1274,28 +1965,37 @@
         let actionHtml = "";
         if (item.type === "video") {
           actionHtml = isSub
-            ? `<button class="btn-action sub" type="button" data-action="stream" data-id="${escapeHtml(item.id)}">Play Online</button>`
-            : `<button class="btn-action sub" type="button" data-action="download" data-id="${escapeHtml(item.id)}">Subscribe &amp; Save Thumb • ${escapeHtml(item.price)}</button>`;
+            ? `<button class="btn-action sub" type="button" data-action="stream" data-id="${escapeHtml(item.id)}">Watch Course</button>`
+            : `<button class="btn-action sub" type="button" data-action="download" data-id="${escapeHtml(item.id)}">${connected ? "Subscribe Course" : "Watch or Get App"}</button>`;
         } else if (isReady) {
           actionHtml = `<button class="btn-action saved" type="button" data-action="open-local" data-id="${escapeHtml(item.id)}">Open Offline</button>`;
         } else if (isDownloading) {
-          actionHtml = `<button class="btn-action primary" type="button" disabled>Downloading...</button>`;
+          actionHtml = `<button class="btn-action primary" type="button" disabled>Downloading…</button>`;
         } else if (isFailed) {
-          actionHtml = `<button class="btn-action danger" type="button" data-action="download" data-id="${escapeHtml(item.id)}">Retry Download • ${escapeHtml(item.price)}</button>`;
+          actionHtml = `<button class="btn-action danger" type="button" data-action="download" data-id="${escapeHtml(item.id)}">Retry Download</button>`;
         } else {
-          actionHtml = `<button class="btn-action primary" type="button" data-action="download" data-id="${escapeHtml(item.id)}">Download to Library • ${escapeHtml(item.price)}</button>`;
+          actionHtml = `<button class="btn-action primary" type="button" data-action="download" data-id="${escapeHtml(item.id)}">${connected ? "Save to Library" : (item.isFree ? "Listen Free" : "Open / Download")}</button>`;
         }
 
+        const priceHtml = item.isFree
+          ? `<span class="price-tag free">Free</span>`
+          : `<span class="price-tag">${escapeHtml(item.price)}</span>`;
+
         return `
-          <article class="item-row">
-            <div class="cover-box">${coverContent}</div>
-            <div>
+          <article class="item-row${item.type === "video" ? " featured-video" : ""}">
+            <div class="cover-box${hasImg ? " has-img" : ""}">${coverContent}</div>
+            <div class="item-body">
+              <div class="item-top-meta">
+                <span class="type-badge">${escapeHtml(typeLabel)}</span>
+                ${priceHtml}
+              </div>
               <h3 class="item-title serif">${escapeHtml(item.title)}</h3>
-              <div class="item-author">${escapeHtml(item.author)}</div>
-              <div class="meta-line">${escapeHtml(item.meta)}</div>
-              ${statusHtml}
+              <div class="item-author">by ${escapeHtml(item.author)}</div>
+              <div class="status-row">${statusHtml}</div>
               ${videoListHtml}
-              <div class="action-row">${actionHtml}</div>
+              <div class="item-footer">
+                <div class="action-row">${actionHtml}</div>
+              </div>
             </div>
           </article>
         `;
@@ -1318,7 +2018,6 @@
         btn.classList.add("active");
         currentTab = btn.dataset.tab;
         render();
-        document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
@@ -1327,37 +2026,64 @@
       render();
     });
 
-    // Request current local library state on load when inside Swadhyay app
     if (hasNativeBridge()) {
       postBridge({ type: "REQUEST_LIBRARY_SYNC", userEmail: getUserEmailKey() });
     }
 
-    // Pure system-default adaptive theme (no toggle button)
+    // Theme handling (respects OS preference by default + clean toggle button + native override)
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const lightQuery = window.matchMedia("(prefers-color-scheme: light)");
+    const iconSun = document.getElementById("themeIconSun");
+    const iconMoon = document.getElementById("themeIconMoon");
 
-    function syncSystemTheme() {
-      document.documentElement.removeAttribute("data-theme");
+    function getEffectiveTheme() {
+      const forced = document.documentElement.getAttribute("data-theme");
+      if (forced === "dark" || forced === "light") return forced;
+      return lightQuery.matches ? "light" : "dark";
+    }
+
+    function applyThemeUI(mode) {
       if (themeMeta) {
-        themeMeta.setAttribute("content", lightQuery.matches ? "#f8f6f1" : "#000000");
+        themeMeta.setAttribute("content", mode === "light" ? "#faf6ee" : "#070709");
+      }
+      if (iconSun && iconMoon) {
+        iconSun.style.display = mode === "dark" ? "block" : "none";
+        iconMoon.style.display = mode === "light" ? "block" : "none";
       }
     }
 
-    lightQuery.addEventListener("change", syncSystemTheme);
-    syncSystemTheme();
+    function setTheme(mode, persist = false) {
+      if (mode === "dark" || mode === "light") {
+        document.documentElement.setAttribute("data-theme", mode);
+        if (persist) localStorage.setItem(STORE.theme, mode);
+        applyThemeUI(mode);
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        if (persist) localStorage.removeItem(STORE.theme);
+        applyThemeUI(lightQuery.matches ? "light" : "dark");
+      }
+    }
 
-    // Allow Swadhyay native app to override theme inside WebView if needed
+    const savedTheme = localStorage.getItem(STORE.theme);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme, false);
+    } else {
+      applyThemeUI(getEffectiveTheme());
+    }
+
+    lightQuery.addEventListener("change", () => {
+      if (!document.documentElement.getAttribute("data-theme")) {
+        applyThemeUI(lightQuery.matches ? "light" : "dark");
+      }
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+      setTheme(next, true);
+    });
+
     if (window.SwadhyayStore) {
-      window.SwadhyayStore.setTheme = (mode) => {
-        if (mode === "dark" || mode === "light") {
-          document.documentElement.setAttribute("data-theme", mode);
-          if (themeMeta) {
-            themeMeta.setAttribute("content", mode === "light" ? "#f8f6f1" : "#000000");
-          }
-        } else {
-          syncSystemTheme();
-        }
-      };
+      window.SwadhyayStore.setTheme = (mode) => setTheme(mode, false);
     }
 
     render();
